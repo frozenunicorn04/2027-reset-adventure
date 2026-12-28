@@ -94,8 +94,10 @@ npm run build    # Typecheck + Produktions-Build
 - **Backup**: JSON-Export und -Import, dazu Reset-Funktion
 - **Dynamischer Zeitplan** (📅): orientiert sich am echten Datum – morgen zeigt die App
   automatisch den nächsten Tag („Tag X deines Abenteuers“). Missionen pro Tag mit Status,
-  Öffnen-Link und Datumsfeld zum Verschieben; Ruhetage alle 5 Arbeitstage, 31.12. nur für
-  Welt 1, Boss-Quests über zwei Tage. Der Plan ist eine Einladung, kein Rennen
+  Öffnen-Link und Datumsfeld zum Verschieben. **Dezember (28.–31.12.) enthält nur, was vor 2027
+  erledigt sein soll** (Closing Chapters + analoge Kalender besorgen), **der Rest ist bis
+  spätestens 31.01.2027 verdichtet** mit Ruhetagen und Boss-Quests über zwei Tage. Der Plan ist
+  eine Einladung, kein Rennen
 - **Aufgaben umbenennen** (✏️ direkt auf der Quest-Karte) und **im Zeitplan verschieben**
 - **Echtes Finale** bei 100 %: Konfetti, alle Abzeichen und eine **2027-Plan-Ansicht**, die sich
   aus den Antworten von Welt 10 füllt (Vision, Wort des Jahres, 7 Lebensbereiche, Januar …)

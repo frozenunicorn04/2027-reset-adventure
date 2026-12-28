@@ -51,8 +51,9 @@ export function ScheduleView({ onBack, onOpenWorld }: ScheduleViewProps) {
       </header>
       <p className="schedule-intro">
         Dein Plan passt sich dem <strong>echten Datum</strong> an: Morgen steht hier automatisch der nächste Tag. 🎀
-        Alles lässt sich per Datumsfeld verschieben – <strong>der Plan ist eine Einladung, kein Rennen.</strong> Wenn du
-        länger brauchst, ist das komplett okay. 💛
+        <strong>Dezember</strong> ist für alles da, was vor 2027 erledigt sein soll (Abschluss & analoge Kalender) –
+        <strong> der Januar</strong> für den Rest, verdichtet bis spätestens 31.01. Alles lässt sich per Datumsfeld
+        verschieben – <strong>der Plan ist eine Einladung, kein Rennen.</strong> Was zu viel wird, schiebst du einfach. 💛
       </p>
       <div className="schedule-days">
         {days.map((day) => {

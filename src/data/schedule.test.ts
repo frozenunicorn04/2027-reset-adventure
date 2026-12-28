@@ -45,4 +45,13 @@ describe('Reset-Zeitplan', () => {
     expect(resetDayLabel('2026-12-29')).toContain('Tag 2')
     expect(resetDayLabel('2026-12-27')).toContain('Start in 1 Tag')
   })
+
+  it('endet spätestens am 31.01.2027 und legt analoge Kalender in den Dezember', () => {
+    const lastDate = days[days.length - 1].date
+    expect(lastDate <= '2027-01-31').toBe(true)
+    const december30 = days.find((day) => day.date === '2026-12-30')
+    expect(december30!.assignments.some((assignment) => assignment.questId === 'kalender-analog')).toBe(true)
+    const january = days.filter((day) => day.date.startsWith('2027-01'))
+    expect(january.some((day) => day.assignments.some((assignment) => assignment.questId === 'kalender-analog'))).toBe(false)
+  })
 })

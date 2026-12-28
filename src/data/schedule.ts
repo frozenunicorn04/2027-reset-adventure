@@ -30,7 +30,7 @@ function decemberDays(): ScheduleDay[] {
   const plan: { date: string; questIds: string[]; note?: string; rest?: boolean }[] = [
     { date: '2026-12-28', questIds: ['memory-lane', 'year-in-review'], note: 'Ankommen & Erinnerungen sammeln 🕯️' },
     { date: '2026-12-29', questIds: ['gratitude-garden', 'unfinished-business'], note: 'Dankbarkeit & Offenes sortieren 🌷' },
-    { date: '2026-12-30', questIds: ['leave-it-behind', 'dear-future-me'], note: 'Loslassen & Brief an dich 💌' },
+    { date: '2026-12-30', questIds: ['leave-it-behind', 'dear-future-me', 'kalender-analog'], note: 'Loslassen, Brief an dich & analoge Kalender besorgen, damit sie am 1.1. bereit liegen 💌📅' },
     { date: '2026-12-31', questIds: ['into-gods-hands', 'time-capsule'], note: 'Nur Closing Chapters – 2026 bewusst abschließen. 🕯️🕊️' },
     { date: '2027-01-01', questIds: [], rest: true, note: 'Neues Jahr ohne Reset-Druck – nur Daily Care und Träumen. 🌟🛋️' },
   ]
@@ -47,42 +47,68 @@ export function buildSchedule(): ScheduleDay[] {
   const slots: { quest: Quest; part: number; worldId: string }[] = []
   for (const world of WORLDS.slice(1)) {
     for (const quest of world.quests) {
-      if (!isRequiredQuest(quest)) continue
+      if (!isRequiredQuest(quest) || quest.id === 'kalender-analog') continue
       const parts = quest.type === 'boss' ? 2 : 1
       for (let part = 1; part <= parts; part++) slots.push({ quest, part, worldId: world.id })
     }
   }
 
+  const restDays = new Set(['2027-01-15', '2027-01-29'])
+  const workingDays: string[] = []
+  for (let date = '2027-01-02'; date <= '2027-01-31'; date = addDays(date, 1)) {
+    if (!restDays.has(date)) workingDays.push(date)
+  }
+
   let cursor = 0
-  let date = '2027-01-02'
-  let workingDays = 0
-  while (cursor < slots.length) {
-    if (workingDays >= 5) {
-      days.push({ date, assignments: [], rest: true, note: 'Puffer & Lieblingstag – der Plan wartet auf dich. 🛋️🐕' })
-      date = addDays(date, 1)
-      workingDays = 0
+  let bossLeft = slots.filter((slot) => slot.quest.type === 'boss').length
+  let normalLeft = slots.length - bossLeft
+  let lastDate = '2027-01-01'
+
+  for (let index = 0; index < workingDays.length && cursor < slots.length; index++) {
+    const date = workingDays[index]
+    lastDate = date
+    const remainingWorking = workingDays.length - index
+    const remainingNormalDays = Math.max(1, remainingWorking - bossLeft)
+    const perDay = Math.max(1, Math.ceil(normalLeft / remainingNormalDays))
+
+    if (slots[cursor].quest.type === 'boss') {
+      const slot = slots[cursor]
+      days.push({
+        date,
+        rest: false,
+        assignments: [{ date, questId: slot.quest.id, part: slot.part }],
+        note: `Boss-Zeit: ${slot.quest.title}${slot.part === 2 ? ' (Fortsetzung)' : ''} – in Sessions, ohne Eile. 👑`,
+      })
+      bossLeft -= 1
+      cursor += 1
       continue
     }
-    const slot = slots[cursor]
-    const assignments: ScheduleAssignment[] = [{ date, questId: slot.quest.id, part: slot.part }]
-    const isBoss = slot.quest.type === 'boss'
-    if (!isBoss && cursor + 1 < slots.length && slots[cursor + 1].quest.type !== 'boss') {
-      const next = slots[cursor + 1]
-      assignments.push({ date, questId: next.quest.id, part: next.part })
+
+    const assignments: ScheduleAssignment[] = []
+    while (cursor < slots.length && assignments.length < perDay && slots[cursor].quest.type !== 'boss') {
+      assignments.push({ date, questId: slots[cursor].quest.id, part: slots[cursor].part })
       cursor += 1
+      normalLeft -= 1
     }
+    days.push({ date, assignments, rest: false })
+  }
+
+  for (const date of [...restDays].sort()) {
+    days.push({ date, assignments: [], rest: true, note: 'Puffer & Lieblingstag – der Plan wartet auf dich. 🛋️🐕' })
+  }
+
+  while (cursor < slots.length) {
+    lastDate = addDays(lastDate, 1)
+    const slot = slots[cursor]
     days.push({
-      date,
-      assignments,
+      date: lastDate,
       rest: false,
-      note: isBoss
-        ? `Boss-Zeit: ${slot.quest.title}${slot.part === 2 ? ' (Fortsetzung)' : ''} – in Sessions, ohne Eile. 👑`
-        : undefined,
+      assignments: [{ date: lastDate, questId: slot.quest.id, part: slot.part }],
+      note: 'Reserve-Zeit – nur falls du sie brauchst. 💛',
     })
     cursor += 1
-    workingDays += 1
-    date = addDays(date, 1)
   }
+  days.sort((a, b) => a.date.localeCompare(b.date))
   return days
 }
 
