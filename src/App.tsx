@@ -25,12 +25,13 @@ function Adventure() {
   const [toast, setToast] = useState<string | null>(null)
   const [banner, setBanner] = useState(greeting)
   const prevCompleted = useRef(0)
-  const prevWorlds = useRef(0)
+  const prevWorlds = useRef<string[]>([])
 
   const completed = completedQuests(WORLDS, state)
   const progress = overallProgress(WORLDS, state)
   const action = nextAction(WORLDS, state)
-  const worldsDone = WORLDS.filter((world) => isWorldComplete(world, state)).length
+  const completedWorldIds = WORLDS.filter((world) => isWorldComplete(world, state)).map((world) => world.id)
+  const completedWorldsKey = completedWorldIds.join(',')
 
   useEffect(() => {
     if (completed.length > prevCompleted.current) {
@@ -48,14 +49,21 @@ function Adventure() {
   }, [completed])
 
   useEffect(() => {
-    if (worldsDone > prevWorlds.current && worldsDone > 0) {
-      setToast(`Eine ganze Welt abgeschlossen! Schau mal, wie weit wir schon gekommen sind. ⭐`)
-      const timer = setTimeout(() => setToast(null), 6000)
-      prevWorlds.current = worldsDone
-      return () => clearTimeout(timer)
-    }
-    prevWorlds.current = worldsDone
-  }, [worldsDone])
+    const ids = completedWorldsKey ? completedWorldsKey.split(',') : []
+    const previous = prevWorlds.current
+    const newly = ids.filter((id) => !previous.includes(id))
+    prevWorlds.current = ids
+    if (newly.length === 0) return
+    const world = WORLDS.find((w) => w.id === newly[newly.length - 1])
+    const next = world ? WORLDS.find((w) => w.number === world.number + 1) : undefined
+    setToast(
+      next
+        ? `Welt abgeschlossen! 🔓 Sanft freigeschaltet: „${next.title}“ – du kannst aber jederzeit jede Welt öffnen. ⭐`
+        : 'Eine ganze Welt abgeschlossen! Schau mal, wie weit wir schon gekommen sind. ⭐',
+    )
+    const timer = setTimeout(() => setToast(null), 6000)
+    return () => clearTimeout(timer)
+  }, [completedWorldsKey])
 
   const world = view.name === 'world' ? WORLDS.find((w) => w.id === view.worldId) : undefined
   const displayMood: SidekickMood = state.lowEnergy && mood !== 'celebrating' ? 'calm' : mood

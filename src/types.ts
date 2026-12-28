@@ -43,6 +43,8 @@ export interface GameState {
   dailyCare: Record<string, Record<string, boolean>>
   lowEnergy: boolean
   startedAt: string
+  bibleDay: number
+  chestRewards: Record<string, string>
 }
 
 export const QUEST_TYPE_LABELS: Record<QuestType, string> = {

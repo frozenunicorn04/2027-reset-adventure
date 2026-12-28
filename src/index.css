@@ -826,6 +826,114 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   line-height: 1.5;
 }
 
+/* Bible companion */
+.bible-companion {
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.bible-companion h3 {
+  margin: 0 0 0.3rem;
+}
+
+.bible-companion-sub {
+  font-size: 0.9rem;
+  color: var(--brown-soft);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.bible-day {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.6rem 0;
+}
+
+.bible-day-current {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+}
+
+.bible-day-current span {
+  font-size: 0.95rem;
+}
+
+.bible-jump {
+  max-width: 230px;
+}
+
+.bible-jump input,
+.chest-reward input {
+  font: inherit;
+  padding: 0.45rem 0.65rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: var(--brown);
+}
+
+/* Chest modal */
+.chest-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(107, 79, 63, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 1rem;
+}
+
+.chest-modal {
+  background: var(--warm-white);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  max-width: 420px;
+  width: 100%;
+  padding-bottom: 1rem;
+  box-shadow: 0 10px 40px rgba(107, 79, 63, 0.35);
+}
+
+.chest-message {
+  padding: 0 1.1rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.chest-verse {
+  margin: 0 1.1rem 1rem;
+  padding: 0.8rem 1rem;
+  background: #f7e8ec;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.chest-verse footer {
+  margin-top: 0.4rem;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--brown-soft);
+}
+
+.chest-reward {
+  margin: 0 1.1rem 0.6rem;
+}
+
+.chest-modal .save-hint {
+  margin: 0 1.1rem;
+}
+
 /* Low energy mode */
 .low-energy .bunny-greeting,
 .low-energy .bunny-happy,

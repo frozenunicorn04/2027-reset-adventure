@@ -2,6 +2,7 @@ import type { GameState, Quest, World } from '../types'
 import { QUEST_TYPE_LABELS } from '../types'
 import { isQuestComplete, nextAction, worldProgress } from '../state/logic'
 import { useGame } from '../state/GameContext'
+import { BibleCompanion } from './BibleCompanion'
 
 interface WorldViewProps {
   world: World
@@ -26,7 +27,7 @@ function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState
             {quest.title}
           </h3>
         </div>
-        <span className="quest-xp">{quest.xp} XP</span>
+        <span className="quest-xp">{quest.xp > 0 ? `${quest.xp} XP` : 'ohne XP 🕊️'}</span>
       </header>
       <p className="quest-description">{quest.description}</p>
       <p className="quest-purpose">
@@ -92,6 +93,7 @@ export function WorldView({ world, worlds, state, onBack }: WorldViewProps) {
         <strong>Ziel dieser Welt:</strong> {world.goal}
       </p>
       <p className="world-intro">{world.intro}</p>
+      {world.id === 'faith-spiritual-life' && <BibleCompanion />}
 
       {world.planned ? (
         <section className="planned-note">

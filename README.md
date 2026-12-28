@@ -5,9 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: früher Prototyp (vertikaler Schnitt).** Welt 1 „Closing Chapters" ist mit echten Quests
-umgesetzt; die Questlines der Welten 2–10 werden nach dem Prinzip *Discover before you build*
-gemeinsam konzipiert, bevor sie gebaut werden.
+**Status: Prototyp in Ausbau.** Welten 1 und 2 sind mit echten Quests umgesetzt; die Questlines der
+Welten 3–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
 
 ## Tech-Stack
 
@@ -34,6 +33,13 @@ npm run build    # Typecheck + Produktions-Build
 - **Welt 1 mit 7 Hauptmissionen + 1 Bonus-Quest** (Memory Lane, Year in Review, Gratitude Garden,
   Unfinished Business, Leave It Behind, Dear Future Me, Into God's Hands) – konkrete Schritte,
   Reflexionsfelder mit automatischer Speicherung
+- **Welt 2 „Faith & Spiritual Life" mit 6 Missionen + 3 Bonus-Quests – bewusst ohne XP**:
+  Glaubensvision, Bibelleseplan, Gebetsliste, Morgenroutine, HOLY40-Prüfung und Gemeinschaft;
+  dazu ein punktfreier **Bibel-Begleiter** (365 Tagesabschnitte, Keine-Rückstand-Regel, keine Streaks)
+- **Schatztruhen mit Inhalt**: Mallow-Nachricht + Bibelvers (Luther 1912) + eigenes Belohnungsfeld;
+  Grundbedürfnisse sind ausdrücklich keine Belohnungen
+- **Sanftes Freischalten**: Abgeschlossene Welten schalten die nächste feierlich frei, alle Welten
+  bleiben aber jederzeit öffnbar
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -47,7 +53,7 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welten 2–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Welten 3–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
 - Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
 - Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
 

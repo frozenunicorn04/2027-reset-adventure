@@ -11,6 +11,8 @@ export function createInitialState(): GameState {
     dailyCare: {},
     lowEnergy: false,
     startedAt: new Date().toISOString(),
+    bibleDay: 1,
+    chestRewards: {},
   }
 }
 
@@ -116,6 +118,14 @@ export function parseState(raw: string): GameState {
     dailyCare: candidate.dailyCare,
     lowEnergy: candidate.lowEnergy === true,
     startedAt: typeof candidate.startedAt === 'string' ? candidate.startedAt : new Date().toISOString(),
+    bibleDay:
+      typeof candidate.bibleDay === 'number' && candidate.bibleDay >= 1 && candidate.bibleDay <= 365
+        ? Math.floor(candidate.bibleDay)
+        : 1,
+    chestRewards:
+      typeof candidate.chestRewards === 'object' && candidate.chestRewards !== null
+        ? candidate.chestRewards
+        : {},
   }
 }
 

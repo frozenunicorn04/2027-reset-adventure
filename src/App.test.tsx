@@ -86,4 +86,20 @@ describe('App Smoke-Tests', () => {
     expect(screen.getByText('READY FOR 2027!')).toBeTruthy()
     expect(screen.getByText(/Diese Abschlusszeremonie erscheint/)).toBeTruthy()
   })
+
+  it('zeigt den punktfreien Bibel-Begleiter in Welt 2', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 2: Faith & Spiritual Life' }))
+    expect(screen.getAllByText(/Bibel-Begleiter/).length).toBeGreaterThan(0)
+    expect(screen.getByText(/Tag 1 von 365/)).toBeTruthy()
+    expect(screen.getAllByText(/1\. Mose/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/ohne XP/).length).toBeGreaterThan(0)
+  })
+
+  it('öffnet eine Schatztruhe mit Hinweis und Belohnungsfeld', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Schatztruhe 1/ }))
+    expect(screen.getByText(/Diese Truhe öffnet sich bei/)).toBeTruthy()
+    expect(screen.getByLabelText(/Deine Belohnung für diese Truhe/)).toBeTruthy()
+  })
 })

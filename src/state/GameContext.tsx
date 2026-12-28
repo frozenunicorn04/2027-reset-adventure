@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { GameState } from '../types'
-import { loadState, saveState, todayKey } from './logic'
+import { createInitialState, loadState, saveState, todayKey } from './logic'
 
 interface GameContextValue {
   state: GameState
@@ -8,6 +8,8 @@ interface GameContextValue {
   setAnswer: (fieldId: string, value: string) => void
   toggleDailyCare: (itemId: string) => void
   setLowEnergy: (enabled: boolean) => void
+  setBibleDay: (day: number) => void
+  setChestReward: (chestIndex: number, reward: string) => void
   importState: (state: GameState) => void
   resetAll: () => void
 }
@@ -39,8 +41,15 @@ export function GameProvider({ children }: { children: ReactNode }) {
           return { ...prev, dailyCare: { ...prev.dailyCare, [key]: day } }
         }),
       setLowEnergy: (enabled) => setState((prev) => ({ ...prev, lowEnergy: enabled })),
+      setBibleDay: (day) =>
+        setState((prev) => ({ ...prev, bibleDay: Math.min(365, Math.max(1, Math.floor(day))) })),
+      setChestReward: (chestIndex, reward) =>
+        setState((prev) => ({
+          ...prev,
+          chestRewards: { ...prev.chestRewards, [chestIndex]: reward },
+        })),
       importState: (imported) => setState(imported),
-      resetAll: () => setState({ ...loadState(), stepsDone: {}, answers: {}, dailyCare: {} }),
+      resetAll: () => setState(createInitialState()),
     }),
     [state],
   )

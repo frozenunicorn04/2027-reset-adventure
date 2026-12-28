@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GameState, World } from '../types'
 import { isWorldComplete, nextAction, overallProgress } from '../state/logic'
+import { CHEST_CONTENTS } from '../data/chests'
+import { useGame } from '../state/GameContext'
 
 const W = 640
 const H = 2600
@@ -99,10 +101,20 @@ function Chapel({ x, y }: { x: number; y: number }) {
   )
 }
 
-function Chest({ x, y, open }: { x: number; y: number; open: boolean }) {
+function Chest({ x, y, open, index, onSelect }: { x: number; y: number; open: boolean; index: number; onSelect: () => void }) {
   return (
-    <g transform={`translate(${x} ${y})`} className={open ? 'chest open' : 'chest'}>
-      <title>{open ? 'Geöffnete Schatztruhe ✨' : 'Schatztruhe – sie öffnet sich mit deinem Fortschritt'}</title>
+    <g
+      transform={`translate(${x} ${y})`}
+      className={open ? 'chest open map-station' : 'chest map-station'}
+      role="button"
+      tabIndex={0}
+      aria-label={`Schatztruhe ${index + 1}${open ? ', geöffnet' : ', noch geschlossen'}`}
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') onSelect()
+      }}
+    >
+      <title>{open ? 'Geöffnete Schatztruhe ✨ – klicken zum Anschauen' : 'Schatztruhe – sie öffnet sich mit deinem Fortschritt'}</title>
       <rect x="-17" y="-6" width="34" height="20" rx="4" fill={open ? '#c9a45c' : '#b98a5e'} stroke="#8a6f5c" strokeWidth="2" />
       <path d={`M-17 -6 Q0 ${open ? -28 : -20} 17 -6`} fill={open ? '#e3c88f' : '#a87a50'} stroke="#8a6f5c" strokeWidth="2" />
       <rect x="-3.5" y="-7" width="7" height="13" rx="2" fill="#f3ecdd" stroke="#8a6f5c" strokeWidth="1.5" />
@@ -123,11 +135,13 @@ interface WorldMapProps {
 }
 
 export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMapProps) {
+  const { setChestReward } = useGame()
   const pathRef = useRef<SVGPathElement>(null)
   const totalRef = useRef(0)
   const [stones, setStones] = useState<Point[]>([])
   const [chestPoints, setChestPoints] = useState<Point[]>([])
   const [player, setPlayer] = useState<Point>(START)
+  const [openChest, setOpenChest] = useState<number | null>(null)
   const progress = overallProgress(worlds, state)
   const currentWorldId = nextAction(worlds, state)?.world.id
 
@@ -213,7 +227,9 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
               key={index}
               x={point.x}
               y={point.y}
+              index={index}
               open={progress.percent >= CHEST_FRACTIONS[index] * 100}
+              onSelect={() => setOpenChest(index)}
             />
           ))}
 
@@ -340,6 +356,50 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
           ✨ Finale-Vorschau: READY FOR 2027!
         </button>
       </div>
+      {openChest !== null && (
+        <div className="chest-backdrop" onClick={() => setOpenChest(null)}>
+          <div
+            className="chest-modal"
+            role="dialog"
+            aria-label={`Schatztruhe ${openChest + 1}`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="sidekick-panel-header">
+              <strong>{progress.percent >= CHEST_FRACTIONS[openChest] * 100 ? '🎁 Schatztruhe geöffnet' : '🎁 Schatztruhe'}</strong>
+              <button type="button" className="icon-button" onClick={() => setOpenChest(null)} aria-label="Schatztruhe schließen">
+                ✕
+              </button>
+            </div>
+            {progress.percent >= CHEST_FRACTIONS[openChest] * 100 ? (
+              <>
+                <p className="chest-message">{CHEST_CONTENTS[openChest].message}</p>
+                <blockquote className="chest-verse">
+                  „{CHEST_CONTENTS[openChest].verse}“
+                  <footer>{CHEST_CONTENTS[openChest].reference}</footer>
+                </blockquote>
+              </>
+            ) : (
+              <p className="chest-message">
+                Diese Truhe öffnet sich bei <strong>{CHEST_FRACTIONS[openChest] * 100} %</strong> Gesamtfortschritt
+                (du bist bei {progress.percent} %). Sie wartet geduldig auf dich – dein Fortschritt läuft nicht weg. 💛
+              </p>
+            )}
+            <label className="field-label chest-reward">
+              <span>Deine Belohnung für diese Truhe (optional, nur für dich)</span>
+              <input
+                type="text"
+                value={state.chestRewards[openChest] ?? ''}
+                placeholder="z. B. Lieblingstee, ein Kapitel deines Buches …"
+                onChange={(event) => setChestReward(openChest, event.target.value)}
+              />
+            </label>
+            <p className="save-hint">
+              Grundbedürfnisse wie Essen, Schlaf, Pausen oder Gebet sind niemals Belohnungen – die schenchst du dir
+              sowieso, ohne sie zu verdienen.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
