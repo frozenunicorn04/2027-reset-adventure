@@ -77,7 +77,7 @@ describe('Welt- und Gesamtfortschritt', () => {
   it('ignoriert Welten in Planung beim Gesamtfortschritt', () => {
     const state = createInitialState()
     const progress = overallProgress(WORLDS, state)
-    expect(progress.total).toBe(40)
+    expect(progress.total).toBe(50)
     expect(progress.percent).toBe(0)
   })
 

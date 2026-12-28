@@ -5,8 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Prototyp in Ausbau.** Welten 1–5 sind mit echten Quests umgesetzt; die Questlines der
-Welten 6–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
+**Status: Prototyp in Ausbau.** Welten 1–6 sind mit echten Quests umgesetzt; die Questlines der
+Welten 7–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
 
 ## Tech-Stack
 
@@ -53,6 +53,11 @@ npm run build    # Typecheck + Produktions-Build
   geräteübergreifende Backups, **Boss-Quest „Jedes Gerät einzeln einrichten"** mit Checkliste pro
   Gerät, **System-Landkarte „Wer führt was?"** (Regeln gegen Doppelpflege) und Boss-Quest
   Pinterest → Notion Craft Book. Nichts wird automatisch gelöscht
+- **Welt 6 „Life Organization" als Gesamt-System** (10 Missionen in 4 Phasen): Ist-Zustand,
+  verbindliche System-Landkarte, System-Architektur mit sichtbaren **Eintrags-Regeln**,
+  digitaler Kalender, **analoge Kalender besorgen**, Aufgaben-System, **Notion mit Home & Subpages**
+  (Boss), **Reading Journal vorbereiten**, Workflows und finale **Abnahme „Alles vorbereitet"**
+  mit Checkliste – erst dann gilt die Welt als abgeschlossen
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -66,7 +71,7 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welten 6–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Welten 7–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
 - Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
 - Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
 
