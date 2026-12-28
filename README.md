@@ -1,0 +1,61 @@
+# The 2027 Reset Adventure 🐇✨
+
+Eine liebevoll gestaltete, spielerische Web-App für einen bewussten Jahreswechsel 2026/2027:
+zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sidekick (Mallow, das
+Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
+ohne Schuldgefühle, ohne künstliche Deadlines.
+
+**Status: früher Prototyp (vertikaler Schnitt).** Welt 1 „Closing Chapters" ist mit echten Quests
+umgesetzt; die Questlines der Welten 2–10 werden nach dem Prinzip *Discover before you build*
+gemeinsam konzipiert, bevor sie gebaut werden.
+
+## Tech-Stack
+
+- React + TypeScript + Vite
+- Lokale Speicherung in `localStorage` (kein Konto, kein Server) plus JSON-Export/Import als Backup
+- Vitest + Testing Library für Logik- und Smoke-Tests
+
+## Starten
+
+```bash
+npm install
+npm run dev      # Entwicklungsserver
+npm run test     # 21 Tests (Logik + UI-Smoke)
+npm run build    # Typecheck + Produktions-Build
+```
+
+## Was der Prototyp bereits kann
+
+- **Spielkarte** mit geschwungenem Pfad, allen zehn Welten als Stationen und einer Spielfigur,
+  die sich mit dem Gesamtfortschritt bewegt
+- **Welt 1 mit 7 Hauptmissionen + 1 Bonus-Quest** (Memory Lane, Year in Review, Gratitude Garden,
+  Unfinished Business, Leave It Behind, Dear Future Me, Into God's Hands) – konkrete Schritte,
+  Reflexionsfelder mit automatischer Speicherung
+- **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
+  XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
+- **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
+  Pause, Fortschritt, Ziel)
+- **Daily Care** (Morgen/Tag/Abend) – bewusst **ohne XP, ohne Quest-Bedingung, ohne Streaks**;
+  Häkchen gelten nur für den jeweiligen Tag
+- **Low-Energy-Modus**: zeigt nur den jeweils nächsten Schritt
+- **Finale-Vorschau** „READY FOR 2027!" mit Abzeichen, XP und Rückblick
+- **Backup**: JSON-Export und -Import, dazu Reset-Funktion
+- Responsive Darstellung und `prefers-reduced-motion`-Unterstützung
+
+## Bewusste Grenzen des Prototyps
+
+- Welten 2–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
+- Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
+
+## Projektstruktur
+
+```
+src/
+  types.ts               # Quest-, Welt- und State-Typen
+  data/worlds.ts         # Welten, Quests, Daily-Care-Definitionen
+  state/logic.ts         # Reine Logik: XP, Level, Fortschritt, nächste Aufgabe, Backup
+  state/GameContext.tsx  # State + localStorage-Persistenz
+  components/            # Header, WorldMap, WorldView, DailyCare, Sidekick, Finale
+  App.tsx                # View-Navigation und Sidekick-Stimmungslogik
+```
