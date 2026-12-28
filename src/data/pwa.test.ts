@@ -9,7 +9,7 @@ describe('PWA-Grundlagen', () => {
     const manifest = JSON.parse(read('public/manifest.webmanifest'))
     expect(manifest.name).toBe('The 2027 Reset Adventure')
     expect(manifest.display).toBe('standalone')
-    expect(manifest.start_url).toBe('/')
+    expect(manifest.start_url).toBe('./')
     expect(manifest.theme_color).toBe('#c9a45c')
     expect(manifest.icons.length).toBeGreaterThanOrEqual(3)
   })

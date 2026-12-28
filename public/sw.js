@@ -1,11 +1,11 @@
 const CACHE = 'reset-adventure-v1'
 const CORE = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/apple-touch-icon.png',
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
 ]
 
 self.addEventListener('install', (event) => {
@@ -35,10 +35,10 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put('/index.html', copy))
+          caches.open(CACHE).then((cache) => cache.put('index.html', copy))
           return response
         })
-        .catch(() => caches.match('/index.html')),
+        .catch(() => caches.match('index.html')),
     )
     return
   }
