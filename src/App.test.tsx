@@ -1,7 +1,9 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
-import { STORAGE_KEY } from './state/logic'
+import { STORAGE_KEY, createInitialState } from './state/logic'
+import { WORLDS } from './data/worlds'
+import { isRequiredQuest } from './types'
 
 afterEach(cleanup)
 
@@ -130,5 +132,47 @@ describe('App Smoke-Tests', () => {
     expect(screen.getByText('45:00')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Start ▶️/ }))
     expect(screen.getByRole('button', { name: /Pause ⏸️/ })).toBeTruthy()
+  })
+
+  it('öffnet den Zeitplan mit echtem Datum und verschiebt Missionen', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zeitplan/ }))
+    expect(screen.getByText(/Dein Reset-Zeitplan/)).toBeTruthy()
+    expect(screen.getByText(/Heute ist/)).toBeTruthy()
+    const dateInput = screen.getAllByLabelText(/Verschieben:/)[0]
+    fireEvent.change(dateInput, { target: { value: '2027-02-01' } })
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(Object.values(stored.scheduleMoves)).toContain('2027-02-01')
+  })
+
+  it('benennt eine Quest um und speichert den neuen Titel', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 1: Closing Chapters' }))
+    fireEvent.click(screen.getByRole('button', { name: /Memory Lane umbenennen/ }))
+    fireEvent.change(screen.getByLabelText('Neuer Quest-Titel'), {
+      target: { value: 'Meine Erinnerungsreise' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Speichern 💾/ }))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.customTitles['memory-lane']).toBe('Meine Erinnerungsreise')
+    expect(screen.getAllByText(/Meine Erinnerungsreise/).length).toBeGreaterThan(0)
+  })
+
+  it('zeigt das echte Finale mit Plan bei 100 % Fortschritt', () => {
+    const state = createInitialState()
+    for (const world of WORLDS) {
+      for (const quest of world.quests) {
+        if (!isRequiredQuest(quest)) continue
+        for (const step of quest.steps) state.stepsDone[step.id] = true
+      }
+    }
+    state.answers['lw-vision'] = 'Ein Jahr voll GNADE.'
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zum großen Finale/ }))
+    expect(screen.queryByText(/Diese Abschlusszeremonie erscheint/)).toBeNull()
+    expect(screen.getByText(/Du hast es wirklich geschafft/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Meinen fertigen 2027-Plan öffnen/ }))
+    expect(screen.getByText(/Ein Jahr voll GNADE/)).toBeTruthy()
   })
 })

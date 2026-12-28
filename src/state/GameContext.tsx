@@ -15,6 +15,8 @@ interface GameContextValue {
   setReminderEnabled: (id: string, enabled: boolean) => void
   setTimerSettings: (settings: Partial<GameState['timerSettings']>) => void
   logTimer: (kind: 'focus' | 'break', minutes: number) => void
+  setScheduleMove: (key: string, date: string) => void
+  setCustomTitle: (questId: string, title: string) => void
   importState: (state: GameState) => void
   resetAll: () => void
 }
@@ -70,6 +72,13 @@ export function GameProvider({ children }: { children: ReactNode }) {
               : { ...entry, breakMin: entry.breakMin + minutes }
           return { ...prev, timerLog: { ...prev.timerLog, [key]: updated } }
         }),
+      setScheduleMove: (key, date) =>
+        setState((prev) => ({ ...prev, scheduleMoves: { ...prev.scheduleMoves, [key]: date } })),
+      setCustomTitle: (questId, title) =>
+        setState((prev) => ({
+          ...prev,
+          customTitles: { ...prev.customTitles, [questId]: title },
+        })),
       importState: (imported) => setState(imported),
       resetAll: () => setState(createInitialState()),
     }),

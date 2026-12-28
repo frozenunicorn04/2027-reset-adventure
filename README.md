@@ -5,8 +5,9 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Alle 10 Welten mit echten Quests umgesetzt.** Es fehlen noch der Reset-Zeitplan und
-einige Rest-Funktionen (siehe „Bewusste Grenzen").
+**Status: Funktionsumfang vollständig.** Alle 10 Welten mit echten Quests, dynamischer Zeitplan,
+Care-System und echtes Finale sind umgesetzt. Optional können später noch Fein-Schliff und
+Sidekick-Accessoires folgen.
 
 ## Tech-Stack
 
@@ -19,7 +20,7 @@ einige Rest-Funktionen (siehe „Bewusste Grenzen").
 ```bash
 npm install
 npm run dev      # Entwicklungsserver
-npm run test     # 33 Tests (Logik + UI-Smoke)
+npm run test     # 41 Tests (Logik + UI-Smoke)
 npm run build    # Typecheck + Produktions-Build
 ```
 
@@ -91,14 +92,19 @@ npm run build    # Typecheck + Produktions-Build
 - **Low-Energy-Modus**: zeigt nur den jeweils nächsten Schritt
 - **Finale-Vorschau** „READY FOR 2027!" mit Abzeichen, XP und Rückblick
 - **Backup**: JSON-Export und -Import, dazu Reset-Funktion
+- **Dynamischer Zeitplan** (📅): orientiert sich am echten Datum – morgen zeigt die App
+  automatisch den nächsten Tag („Tag X deines Abenteuers“). Missionen pro Tag mit Status,
+  Öffnen-Link und Datumsfeld zum Verschieben; Ruhetage alle 5 Arbeitstage, 31.12. nur für
+  Welt 1, Boss-Quests über zwei Tage. Der Plan ist eine Einladung, kein Rennen
+- **Aufgaben umbenennen** (✏️ direkt auf der Quest-Karte) und **im Zeitplan verschieben**
+- **Echtes Finale** bei 100 %: Konfetti, alle Abzeichen und eine **2027-Plan-Ansicht**, die sich
+  aus den Antworten von Welt 10 füllt (Vision, Wort des Jahres, 7 Lebensbereiche, Januar …)
 - Responsive Darstellung und `prefers-reduced-motion`-Unterstützung
 
-## Bewusste Grenzen des Prototyps
+## Bewusste Grenzen
 
-- Noch kein Reset-Zeitplan (28.12.–Januar) in der App
-- Aufgaben lassen sich abhaken und wieder öffnen, aber noch nicht verschieben oder umbenennen
-- Das Finale ist derzeit eine Vorschau; die echte Zeremonie mit 2027-Plan wird noch verdrahtet
-- Keine Sidekick-Accessoires im Verlauf
+- Erinnerungen erscheinen nur bei geöffneter App (bewusst ohne Server/Push)
+- Sidekick-Accessoires im Verlauf sind als spätere Option vorgesehen, noch nicht eingebaut
 
 ## Projektstruktur
 

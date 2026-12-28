@@ -353,7 +353,9 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
           Gesamtfortschritt: <strong>{progress.percent} %</strong> ({progress.done} von {progress.total} Hauptmissionen)
         </p>
         <button type="button" className="finale-button" onClick={onOpenFinale}>
-          ✨ Finale-Vorschau: READY FOR 2027!
+          {progress.percent >= 100 && progress.total > 0
+            ? '✨ Zum großen Finale: READY FOR 2027!'
+            : '✨ Finale-Vorschau: READY FOR 2027!'}
         </button>
       </div>
       {openChest !== null && (

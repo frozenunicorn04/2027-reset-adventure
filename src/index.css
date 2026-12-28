@@ -1132,6 +1132,213 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   margin: 1rem 0 0;
 }
 
+/* Schedule */
+.header-date {
+  font-size: 0.8rem;
+  color: var(--brown-soft);
+}
+
+.schedule-intro {
+  line-height: 1.55;
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+}
+
+.schedule-days {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.schedule-day {
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+}
+
+.schedule-day.today {
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(201, 164, 92, 0.25);
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+}
+
+.schedule-day.rest {
+  background: #f2efe4;
+  border-style: dashed;
+}
+
+.schedule-day.past {
+  opacity: 0.75;
+}
+
+.schedule-day-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.today-badge,
+.rest-badge {
+  font-size: 0.72rem;
+  background: var(--gold);
+  color: #fff;
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+}
+
+.rest-badge {
+  background: var(--brown-soft);
+}
+
+.schedule-note {
+  font-size: 0.85rem;
+  color: var(--brown-soft);
+  margin: 0.35rem 0;
+}
+
+.schedule-quests {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.schedule-quest {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+.schedule-quest-main {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+}
+
+.schedule-quest-main small {
+  color: var(--brown-soft);
+}
+
+.schedule-quest input[type='date'] {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+}
+
+.schedule-quest button {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+}
+
+/* Title editing */
+.title-edit-button {
+  font-size: 0.85rem;
+  margin-left: 0.3rem;
+}
+
+.title-edit {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.title-edit input {
+  flex: 1;
+  min-width: 160px;
+  font: inherit;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+/* Finale confetti & plan */
+.finale {
+  position: relative;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  top: -2rem;
+  font-size: 1.6rem;
+  animation: confetti-fall 4.5s ease-in infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-2rem) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(340deg); opacity: 0.7; }
+}
+
+.finale-real .finale-card {
+  box-shadow: 0 10px 40px rgba(201, 164, 92, 0.35);
+}
+
+.plan-section {
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+}
+
+.plan-section h3 {
+  margin-top: 0;
+}
+
+.plan-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.plan-word {
+  text-align: center;
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+}
+
+.plan-word-text {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--gold);
+  margin: 0.2rem 0;
+}
+
+.plan-goals {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plan-goals li {
+  display: grid;
+  gap: 0.2rem;
+}
+
 /* Low energy mode */
 .low-energy .bunny-greeting,
 .low-energy .bunny-happy,

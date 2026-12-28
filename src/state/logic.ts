@@ -19,6 +19,8 @@ export function createInitialState(): GameState {
     reminderEnabled: { ...DEFAULT_REMINDER_ENABLED },
     timerSettings: { focusMin: 45, breakMin: 10, visible: true },
     timerLog: {},
+    scheduleMoves: {},
+    customTitles: {},
   }
 }
 
@@ -87,6 +89,10 @@ export function nextAction(worlds: World[], state: GameState): NextAction | null
     }
   }
   return null
+}
+
+export function questTitle(quest: Quest, state: GameState): string {
+  return state.customTitles[quest.id] ?? quest.title
 }
 
 export function todayKey(date: Date = new Date()): string {
@@ -158,6 +164,14 @@ export function parseState(raw: string): GameState {
     },
     timerLog:
       typeof candidate.timerLog === 'object' && candidate.timerLog !== null ? candidate.timerLog : {},
+    scheduleMoves:
+      typeof candidate.scheduleMoves === 'object' && candidate.scheduleMoves !== null
+        ? candidate.scheduleMoves
+        : {},
+    customTitles:
+      typeof candidate.customTitles === 'object' && candidate.customTitles !== null
+        ? candidate.customTitles
+        : {},
   }
 }
 

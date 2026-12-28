@@ -59,6 +59,8 @@ export interface GameState {
   reminderEnabled: Record<string, boolean>
   timerSettings: { focusMin: number; breakMin: number; visible: boolean }
   timerLog: Record<string, TimerLogEntry>
+  scheduleMoves: Record<string, string>
+  customTitles: Record<string, string>
 }
 
 export const QUEST_TYPE_LABELS: Record<QuestType, string> = {
