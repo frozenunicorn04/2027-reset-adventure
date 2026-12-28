@@ -12,6 +12,9 @@ Sidekick-Accessoires folgen.
 ## Tech-Stack
 
 - React + TypeScript + Vite
+- **PWA**: Web-App-Manifest, selbst generierte Mallow-Icons (`npm run icons`) und Service Worker
+  mit Offline-Cache – installierbar auf iPhone/iPad („Zum Home-Bildschirm“) und Mac
+  (Chrome/Edge „App installieren“), Anleitung in ⚙️ Einstellungen
 - Lokale Speicherung in `localStorage` (kein Konto, kein Server) plus JSON-Export/Import als Backup
 - Vitest + Testing Library für Logik- und Smoke-Tests
 
@@ -20,7 +23,7 @@ Sidekick-Accessoires folgen.
 ```bash
 npm install
 npm run dev      # Entwicklungsserver
-npm run test     # 44 Tests (Logik + UI-Smoke)
+npm run test     # 48 Tests (Logik + UI-Smoke)
 npm run build    # Typecheck + Produktions-Build
 ```
 
@@ -108,7 +111,12 @@ npm run build    # Typecheck + Produktions-Build
 ## Bewusste Grenzen
 
 - Erinnerungen erscheinen nur bei geöffneter App (bewusst ohne Server/Push)
+- **Noch nicht veröffentlicht**: Das Hosting/Deployment wird separat mit der Nutzerin abgestimmt
+  und erst nach ihrer ausdrücklichen Freigabe eingerichtet
+- **Kein automatischer Sync zwischen Geräten** (bewusste Entscheidung für Datenschutz) –
+  Datenwechsel per JSON-Export/Import; Offline-Cache greift nach dem ersten Laden
 - Sidekick-Accessoires im Verlauf sind als spätere Option vorgesehen, noch nicht eingebaut
+- Bei Updates den `CACHE`-Namen in `public/sw.js` erhöhen, damit Clients neu laden
 
 ## Projektstruktur
 
