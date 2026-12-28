@@ -93,6 +93,19 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
         </section>
 
         <section className="settings-section">
+          <h3>📲 Als App installieren</h3>
+          <p className="save-hint">
+            <strong>iPhone/iPad:</strong> Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“ – dann hast du
+            das Mallow-Icon als App. 🐇
+          </p>
+          <p className="save-hint">
+            <strong>Mac:</strong> In Chrome oder Edge oben rechts „App installieren“ bzw. „Zum Dock hinzufügen“.
+            Nach dem ersten Laden funktioniert die App auch offline. Deine Daten bleiben auf dem jeweiligen Gerät –
+            mit 💾 Export und 📂 Import wechselst du zwischen den Geräten.
+          </p>
+        </section>
+
+        <section className="settings-section">
           <h3>⏰ Erinnerungen</h3>
           <p className="save-hint">
             Pop-ups erscheinen nur, solange die App im Browser geöffnet ist. Jede Erinnerung einzeln an/aus –
