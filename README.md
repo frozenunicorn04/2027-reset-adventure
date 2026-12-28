@@ -5,8 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Prototyp in Ausbau.** Welten 1–6 sind mit echten Quests umgesetzt; die Questlines der
-Welten 7–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
+**Status: Prototyp in Ausbau.** Welten 1–7 sind mit echten Quests umgesetzt; die Questlines der
+Welten 8–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
 
 ## Tech-Stack
 
@@ -58,6 +58,9 @@ npm run build    # Typecheck + Produktions-Build
   digitaler Kalender, **analoge Kalender besorgen**, Aufgaben-System, **Notion mit Home & Subpages**
   (Boss), **Reading Journal vorbereiten**, Workflows und finale **Abnahme „Alles vorbereitet"**
   mit Checkliste – erst dann gilt die Welt als abgeschlossen
+- **Welt 7 „Health & Selfcare" nur als Einrichtung** (6 Missionen): Gesundheitstermine & Vorsorge,
+  Schlaf & Abendroutine, Körperpflege organisieren, Bewegung mit Freude, einfache Essensplanung,
+  Self-Care-Journal & Erholungs-Menü mit Low-Energy-Plan. Daily Care bleibt frei von XP und Pflicht
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -71,7 +74,7 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welten 7–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Welten 8–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
 - Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
 - Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
 
