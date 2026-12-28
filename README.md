@@ -5,9 +5,11 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Funktionsumfang vollständig.** Alle 10 Welten mit echten Quests, dynamischer Zeitplan,
-Care-System und echtes Finale sind umgesetzt. Optional können später noch Fein-Schliff und
-Sidekick-Accessoires folgen.
+**Status: Funktionsumfang vollständig und live.** Alle 10 Welten mit echten Quests, dynamischer
+Zeitplan, Care-System, echtes Finale und PWA sind umgesetzt.
+
+**Live:** [frozenunicorn04.github.io/2027-reset-adventure](https://frozenunicorn04.github.io/2027-reset-adventure/)
+– auf iPhone/iPad über „Zum Home-Bildschirm“ und auf dem Mac über Chrome/Edge „App installieren“.
 
 ## Tech-Stack
 
@@ -111,8 +113,10 @@ npm run build    # Typecheck + Produktions-Build
 ## Bewusste Grenzen
 
 - Erinnerungen erscheinen nur bei geöffneter App (bewusst ohne Server/Push)
-- **Noch nicht veröffentlicht**: Das Hosting/Deployment wird separat mit der Nutzerin abgestimmt
-  und erst nach ihrer ausdrücklichen Freigabe eingerichtet
+- **Deployment:** Live über GitHub Pages aus dem `gh-pages`-Branch, der das gebaute `dist/`
+  enthält (Pages-Source: Branch `gh-pages`, Ordner `/ (root)`, `.nojekyll` vorhanden). Nach
+  Code-Updates auf `main` wird neu gebaut und der `gh-pages`-Branch damit aktualisiert; der
+  frühere Actions-Workflow wird nicht mehr verwendet.
 - **Kein automatischer Sync zwischen Geräten** (bewusste Entscheidung für Datenschutz) –
   Datenwechsel per JSON-Export/Import; Offline-Cache greift nach dem ersten Laden
 - Sidekick-Accessoires im Verlauf sind als spätere Option vorgesehen, noch nicht eingebaut
