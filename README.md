@@ -45,12 +45,14 @@ npm run build    # Typecheck + Produktions-Build
 - **Welt 4 „Home Reset" als Deep Clean & Deep Organizing**: Zonenplan, kompletter Ausräum- und
   Putz-Prozess (inkl. Ecken und unter Möbeln), Kleiderschrank, Aufbewahrung & Bastelmaterial,
   Routinen und Boss-Quest „Zimmer-Makeover-Plan 2027" – in flexiblen Sessions ohne Deadline
-- **Welt 5 „Digital Reset" in 5 Phasen** (12 Missionen): Geräte-/Konten-Inventar, App-Duplikate
-  entscheiden, Innenorganisation der Apps (To-do-Listen, Notizen, Kalender, Postfach, Raindrop,
-  Spotify/Audible/E-Books, Pinterest-Pinnwände), Fotos, Dateien, Homescreens & Widgets,
-  geräteübergreifende Backups, **System-Landkarte „Wer führt was?"** (führendes System pro Bereich,
-  Regeln gegen Doppelpflege) und Boss-Quest Pinterest → Notion Craft Book. Nichts wird
-  automatisch gelöscht
+- **Welt 5 „Digital Reset" in 5 Phasen** (13 Missionen): Geräte-/Konten-Inventar mit der konkreten
+  Geräte-Landkarte (iPhone, iPad, MacBook, Apple Watch, ASUS Vivobook, Switch, 3DS, Wii U, Canon
+  EOS R10, Zoemini 2, Samsung M8 TV, Soundcore Q30, JBL; Cloud: iCloud, Google, Nintendo Cloud),
+  App-Duplikate entscheiden, Innenorganisation der Apps (To-do-Listen, Notizen, Kalender, Postfach,
+  Raindrop, Spotify/Audible/E-Books, Pinterest-Pinnwände), Fotos, Dateien, Homescreens & Widgets,
+  geräteübergreifende Backups, **Boss-Quest „Jedes Gerät einzeln einrichten"** mit Checkliste pro
+  Gerät, **System-Landkarte „Wer führt was?"** (Regeln gegen Doppelpflege) und Boss-Quest
+  Pinterest → Notion Craft Book. Nichts wird automatisch gelöscht
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
