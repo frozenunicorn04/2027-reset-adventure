@@ -10,20 +10,20 @@ interface Point {
   y: number
 }
 
-const START: Point = { x: 320, y: 2480 }
-const FINALE: Point = { x: 320, y: 120 }
+const START: Point = { x: 320, y: 120 }
+const FINALE: Point = { x: 320, y: 2480 }
 
 const WORLD_POINTS: Point[] = [
-  { x: 150, y: 2260 },
-  { x: 490, y: 2040 },
-  { x: 160, y: 1820 },
-  { x: 480, y: 1600 },
-  { x: 170, y: 1380 },
-  { x: 470, y: 1160 },
-  { x: 160, y: 940 },
-  { x: 480, y: 720 },
-  { x: 180, y: 500 },
-  { x: 460, y: 300 },
+  { x: 150, y: 340 },
+  { x: 490, y: 560 },
+  { x: 160, y: 780 },
+  { x: 480, y: 1000 },
+  { x: 170, y: 1220 },
+  { x: 470, y: 1440 },
+  { x: 160, y: 1660 },
+  { x: 480, y: 1880 },
+  { x: 180, y: 2100 },
+  { x: 460, y: 2300 },
 ]
 
 const CHEST_FRACTIONS = [0.35, 0.65, 0.9]
@@ -161,7 +161,7 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
       <div className="map-canvas">
         <svg viewBox={`0 0 ${W} ${H}`} className="world-map" role="img" aria-label="Spielkarte: eine lange Reise durch zehn Welten hinauf zum Finale">
           <defs>
-            <linearGradient id="sky" x1="0" y1="1" x2="0" y2="0">
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#f6ecdd" />
               <stop offset="45%" stopColor="#faf3ea" />
               <stop offset="80%" stopColor="#f7e8ec" />
@@ -180,22 +180,22 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
 
           <rect x="0" y="0" width={W} height={H} fill="url(#sky)" />
 
-          <path d="M0 2250 Q160 2140 320 2230 T640 2180 L640 2600 L0 2600 Z" fill="#eedfc8" opacity="0.45" />
-          <path d="M0 1560 Q200 1450 380 1540 T640 1480 L640 1750 L0 1750 Z" fill="#e7dce8" opacity="0.35" />
-          <path d="M0 820 Q180 720 360 800 T640 760 L640 1000 L0 1000 Z" fill="#e3e8dc" opacity="0.4" />
+          <path d="M0 350 Q160 460 320 370 T640 420 L640 0 L0 0 Z" fill="#eedfc8" opacity="0.45" />
+          <path d="M0 1040 Q200 1150 380 1060 T640 1120 L640 850 L0 850 Z" fill="#e7dce8" opacity="0.35" />
+          <path d="M0 1780 Q180 1880 360 1800 T640 1840 L640 1600 L0 1600 Z" fill="#e3e8dc" opacity="0.4" />
 
           {PINES.map((pine, index) => (
-            <Pine key={index} {...pine} />
+            <Pine key={index} x={pine.x} y={H - pine.y} s={pine.s} />
           ))}
           {SMALL_DECOS.map((deco, index) => (
-            <text key={index} x={deco.x} y={deco.y} fontSize="23" opacity="0.85">
+            <text key={index} x={deco.x} y={H - deco.y} fontSize="23" opacity="0.85">
               {deco.icon}
             </text>
           ))}
           <g opacity="0.8">
-            <ellipse cx="105" cy="330" rx="42" ry="14" fill="#fffdf9" />
-            <ellipse cx="140" cy="322" rx="30" ry="11" fill="#fffdf9" />
-            <ellipse cx="540" cy="560" rx="38" ry="12" fill="#fffdf9" />
+            <ellipse cx="105" cy="2270" rx="42" ry="14" fill="#fffdf9" />
+            <ellipse cx="140" cy="2278" rx="30" ry="11" fill="#fffdf9" />
+            <ellipse cx="540" cy="2040" rx="38" ry="12" fill="#fffdf9" />
           </g>
 
           <circle cx={FINALE.x} cy={FINALE.y} r="85" fill="url(#sunGlow)" />
@@ -322,7 +322,7 @@ export function WorldMap({ worlds, state, onSelectWorld, onOpenFinale }: WorldMa
           <button
             type="button"
             className="map-label map-finale-label"
-            style={{ left: '50%', top: percentY(38) }}
+            style={{ left: '50%', top: percentY(H - 38) }}
             onClick={onOpenFinale}
           >
             ✨ READY FOR 2027! ✨

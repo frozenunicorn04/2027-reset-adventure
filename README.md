@@ -26,8 +26,8 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Was der Prototyp bereits kann
 
-- **Spielkarte als vertikale Reise**: ein langer, gewundener Pfad führt von START (28.12.2026) unten
-  durch alle zehn Welten hinauf zum leuchtenden Finale „READY FOR 2027!" – mit Tannen, Hügeln, Wolken,
+- **Spielkarte als vertikale Reise**: ein langer, gewundener Pfad führt von START (28.12.2026) oben
+  durch alle zehn Welten hinunter zum leuchtenden Finale „READY FOR 2027!" – mit Tannen, Hügeln, Wolken,
   Schatztruhen (öffnen sich bei 35/65/90 % Fortschritt), einer „Du bist hier"-Blase und einer Spielfigur,
   die sich mit dem Fortschritt bewegt. Welt 2 (Faith) hat einen besonderen Ort: Kapelle, Kerzen, Taube
   und goldener Schein
