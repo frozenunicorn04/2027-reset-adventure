@@ -5,8 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Prototyp in Ausbau.** Welten 1–8 sind mit echten Quests umgesetzt; die Questlines der
-Welten 9–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
+**Status: Prototyp in Ausbau.** Welten 1–9 sind mit echten Quests umgesetzt; die Questline von
+Welt 10 (dein 2027-Plan) wird nach dem Prinzip *Discover before you build* gemeinsam konzipiert.
 
 ## Tech-Stack
 
@@ -64,6 +64,10 @@ npm run build    # Typecheck + Produktions-Build
 - **Welt 8 „Financial Reset"** (8 Missionen): Konten-Überblick, Ausgaben analysieren (neugierig
   statt bewertend), Abonnements, Budget-Methode wählen, **analogen Budget-Planer aufsetzen** mit
   Eintrags-Regeln analog/digital, Sparziele & Tracker, Wunschliste & Finanz-Termine, Unterlagen-Ablage
+- **Welt 9 „Creativity & Cozy Life"** (6 Missionen): Craft Book inhaltlich gestalten, Material-Inventar,
+  **3–5 DIY-Projekte ohne Quartalszwang**, Gaming Backlog mit Pausieren-Erlaubnis, Lese- &
+  Medienwelt mit Reading-Journal-Verknüpfung und **Cozy-Optionenliste** als Energie-/Zeit-Menü
+  gegen Entscheidungsmüdigkeit (AD(H)S/Autismus-freundlich, Auswählen statt Abarbeiten)
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -77,7 +81,7 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welten 9–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Welt 10 zeigt Einführung und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
 - Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
 - Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
 
