@@ -45,10 +45,11 @@ npm run build    # Typecheck + Produktions-Build
 - **Welt 4 „Home Reset" als Deep Clean & Deep Organizing**: Zonenplan, kompletter Ausräum- und
   Putz-Prozess (inkl. Ecken und unter Möbeln), Kleiderschrank, Aufbewahrung & Bastelmaterial,
   Routinen und Boss-Quest „Zimmer-Makeover-Plan 2027" – in flexiblen Sessions ohne Deadline
-- **Welt 5 „Digital Reset" in 4 Phasen** (11 Missionen): Geräte-/Konten-Inventar, App-Duplikate
+- **Welt 5 „Digital Reset" in 5 Phasen** (12 Missionen): Geräte-/Konten-Inventar, App-Duplikate
   entscheiden, Innenorganisation der Apps (To-do-Listen, Notizen, Kalender, Postfach, Raindrop,
   Spotify/Audible/E-Books, Pinterest-Pinnwände), Fotos, Dateien, Homescreens & Widgets,
-  geräteübergreifende Backups und Boss-Quest Pinterest → Notion Craft Book. Nichts wird
+  geräteübergreifende Backups, **System-Landkarte „Wer führt was?"** (führendes System pro Bereich,
+  Regeln gegen Doppelpflege) und Boss-Quest Pinterest → Notion Craft Book. Nichts wird
   automatisch gelöscht
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
