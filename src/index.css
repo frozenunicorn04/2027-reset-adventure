@@ -427,6 +427,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   white-space: nowrap;
 }
 
+.quest-phase {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--gold);
+  background: #f3ecdd;
+  border: 1px solid var(--gold);
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+}
+
 .quest-description {
   margin: 0.5rem 0 0.25rem;
 }

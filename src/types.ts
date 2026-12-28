@@ -18,6 +18,7 @@ export interface Quest {
   purpose: string
   type: QuestType
   xp: number
+  phase?: string
   steps: QuestStep[]
   fields?: ReflectionField[]
 }

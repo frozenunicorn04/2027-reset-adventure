@@ -22,6 +22,7 @@ function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState
       <header className="quest-header">
         <div>
           <span className="quest-type">{QUEST_TYPE_LABELS[quest.type]}</span>
+          {quest.phase && <span className="quest-phase">{quest.phase}</span>}
           <h3>
             {complete && <span aria-label="abgeschlossen">✅ </span>}
             {quest.title}

@@ -5,8 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Prototyp in Ausbau.** Welten 1–4 sind mit echten Quests umgesetzt; die Questlines der
-Welten 5–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
+**Status: Prototyp in Ausbau.** Welten 1–5 sind mit echten Quests umgesetzt; die Questlines der
+Welten 6–10 werden nach dem Prinzip *Discover before you build* gemeinsam konzipiert, bevor sie gebaut werden.
 
 ## Tech-Stack
 
@@ -45,6 +45,11 @@ npm run build    # Typecheck + Produktions-Build
 - **Welt 4 „Home Reset" als Deep Clean & Deep Organizing**: Zonenplan, kompletter Ausräum- und
   Putz-Prozess (inkl. Ecken und unter Möbeln), Kleiderschrank, Aufbewahrung & Bastelmaterial,
   Routinen und Boss-Quest „Zimmer-Makeover-Plan 2027" – in flexiblen Sessions ohne Deadline
+- **Welt 5 „Digital Reset" in 4 Phasen** (11 Missionen): Geräte-/Konten-Inventar, App-Duplikate
+  entscheiden, Innenorganisation der Apps (To-do-Listen, Notizen, Kalender, Postfach, Raindrop,
+  Spotify/Audible/E-Books, Pinterest-Pinnwände), Fotos, Dateien, Homescreens & Widgets,
+  geräteübergreifende Backups und Boss-Quest Pinterest → Notion Craft Book. Nichts wird
+  automatisch gelöscht
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -58,7 +63,7 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welten 5–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
+- Welten 6–10 zeigen Einführungen und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
 - Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
 - Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
 
