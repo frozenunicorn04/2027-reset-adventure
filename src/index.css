@@ -169,14 +169,114 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
 
 /* World map */
 .world-map-wrapper {
-  margin-top: 0.5rem;
+  max-width: 640px;
+  margin: 1rem auto 0;
+}
+
+.map-canvas {
+  position: relative;
+}
+
+.map-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-label {
+  position: absolute;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  background: rgba(253, 246, 238, 0.94);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.35rem 0.6rem;
+  max-width: 190px;
+  box-shadow: 0 2px 8px rgba(107, 79, 63, 0.1);
+}
+
+.map-label.left {
+  text-align: left;
+}
+
+.map-label.right {
+  text-align: right;
+}
+
+.map-label.faith {
+  border-color: var(--gold);
+  background: rgba(247, 236, 221, 0.96);
+}
+
+.map-label-title {
+  display: block;
+  border: none;
+  background: none;
+  padding: 0;
+  font-weight: bold;
+  font-size: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.map-label-title:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.map-label-status {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--brown-soft);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.map-finale-label {
+  transform: translate(-50%, -50%);
+  left: 50%;
+  max-width: none;
+  white-space: nowrap;
+  border-color: var(--gold);
+  background: rgba(247, 236, 221, 0.97);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.player-bubble {
+  position: absolute;
+  transform: translate(-50%, -160%);
+  background: var(--warm-white);
+  border: 1.5px solid var(--gold);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: left 0.8s ease, top 0.8s ease;
+}
+
+.current-ring {
+  animation: ring-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+
+.chest.open {
+  filter: drop-shadow(0 0 6px rgba(201, 164, 92, 0.8));
 }
 
 .world-map {
   width: 100%;
   height: auto;
   display: block;
-  background: linear-gradient(180deg, #fbf5ec 0%, #f6ecdd 100%);
   border: 1.5px solid var(--line);
   border-radius: 20px;
 }
@@ -769,6 +869,25 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
 
   .toast {
     bottom: 6.5rem;
+  }
+
+  .map-label {
+    max-width: 128px;
+    padding: 0.25rem 0.45rem;
+    border-radius: 10px;
+  }
+
+  .map-label-title {
+    font-size: 0.72rem;
+  }
+
+  .map-label-status {
+    font-size: 0.6rem;
+  }
+
+  .map-finale-label {
+    font-size: 0.8rem;
+    max-width: none;
   }
 }
 

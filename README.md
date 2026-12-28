@@ -26,8 +26,11 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Was der Prototyp bereits kann
 
-- **Spielkarte** mit geschwungenem Pfad, allen zehn Welten als Stationen und einer Spielfigur,
-  die sich mit dem Gesamtfortschritt bewegt
+- **Spielkarte als vertikale Reise**: ein langer, gewundener Pfad führt von START (28.12.2026) unten
+  durch alle zehn Welten hinauf zum leuchtenden Finale „READY FOR 2027!" – mit Tannen, Hügeln, Wolken,
+  Schatztruhen (öffnen sich bei 35/65/90 % Fortschritt), einer „Du bist hier"-Blase und einer Spielfigur,
+  die sich mit dem Fortschritt bewegt. Welt 2 (Faith) hat einen besonderen Ort: Kapelle, Kerzen, Taube
+  und goldener Schein
 - **Welt 1 mit 7 Hauptmissionen + 1 Bonus-Quest** (Memory Lane, Year in Review, Gratitude Garden,
   Unfinished Business, Leave It Behind, Dear Future Me, Into God's Hands) – konkrete Schritte,
   Reflexionsfelder mit automatischer Speicherung
