@@ -5,8 +5,8 @@ zehn Welten auf einem Brettspiel-Pfad, ein durchdachtes Quest-System, ein Sideki
 Häschen mit Schleife) und ein geschützter Daily-Care-Bereich – ADHD-freundlich, ohne Streaks,
 ohne Schuldgefühle, ohne künstliche Deadlines.
 
-**Status: Prototyp in Ausbau.** Welten 1–9 sind mit echten Quests umgesetzt; die Questline von
-Welt 10 (dein 2027-Plan) wird nach dem Prinzip *Discover before you build* gemeinsam konzipiert.
+**Status: Alle 10 Welten mit echten Quests umgesetzt.** Es fehlen noch der Reset-Zeitplan und
+einige Rest-Funktionen (siehe „Bewusste Grenzen").
 
 ## Tech-Stack
 
@@ -19,7 +19,7 @@ Welt 10 (dein 2027-Plan) wird nach dem Prinzip *Discover before you build* gemei
 ```bash
 npm install
 npm run dev      # Entwicklungsserver
-npm run test     # 21 Tests (Logik + UI-Smoke)
+npm run test     # 27 Tests (Logik + UI-Smoke)
 npm run build    # Typecheck + Produktions-Build
 ```
 
@@ -68,6 +68,10 @@ npm run build    # Typecheck + Produktions-Build
   **3–5 DIY-Projekte ohne Quartalszwang**, Gaming Backlog mit Pausieren-Erlaubnis, Lese- &
   Medienwelt mit Reading-Journal-Verknüpfung und **Cozy-Optionenliste** als Energie-/Zeit-Menü
   gegen Entscheidungsmüdigkeit (AD(H)S/Autismus-freundlich, Auswählen statt Abarbeiten)
+- **Welt 10 „Dreams & 2027 Planning"** (8 Missionen): Lebensvision & Wort des Jahres, eigenes
+  **Vision Board** (analog/digital mit Monatsritual), Ziele für die 7 Lebensbereiche (Boss),
+  Bucket List & Jahresprojekte, Beziehungen & Gemeinschaft, saisonale Quartalsplanung mit
+  erlaubten Ruhe-Quartalen, sanfter Januar-Plan und erste Schritte im Jahreskalender
 - **Quest-System**: Hauptmissionen zählen zum Fortschritt, Bonus-Quests sind freiwillig;
   XP und Level werden automatisch berechnet; Quests lassen sich jederzeit wieder öffnen
 - **Sidekick Mallow** mit Stimmungen und kontextbezogenen Antworten (nächste Aufgabe, Überforderung,
@@ -81,9 +85,10 @@ npm run build    # Typecheck + Produktions-Build
 
 ## Bewusste Grenzen des Prototyps
 
-- Welt 10 zeigt Einführung und Vorschau-Ziele, aber noch keine bearbeitbaren Quests
-- Kein Zeitplan/Gesamtplanungs-Feature, keine Schatztruhen, keine Sidekick-Accessoires
-- Sidekick-Name „Mallow" und Design sind Platzhalter zur gemeinsamen Entscheidung
+- Noch kein Reset-Zeitplan (28.12.–Januar) in der App
+- Aufgaben lassen sich abhaken und wieder öffnen, aber noch nicht verschieben oder umbenennen
+- Das Finale ist derzeit eine Vorschau; die echte Zeremonie mit 2027-Plan wird noch verdrahtet
+- Keine Sidekick-Accessoires im Verlauf
 
 ## Projektstruktur
 
