@@ -58,7 +58,7 @@ describe('App Smoke-Tests', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: /Daily Care/ }))
     expect(screen.getByText(/Daily Care ist kein Punktesystem/)).toBeTruthy()
-    fireEvent.click(screen.getAllByLabelText('Zähne putzen')[0])
+    fireEvent.click(screen.getAllByLabelText(/Zähne putzen/)[0])
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
     const day = Object.values(stored.dailyCare)[0] as Record<string, boolean>
     expect(Object.values(day).some(Boolean)).toBe(true)
@@ -101,5 +101,34 @@ describe('App Smoke-Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /Schatztruhe 1/ }))
     expect(screen.getByText(/Diese Truhe öffnet sich bei/)).toBeTruthy()
     expect(screen.getByLabelText(/Deine Belohnung für diese Truhe/)).toBeTruthy()
+  })
+
+  it('begrüßt mit der Tages-Intention und speichert sie', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText(/Was möchtest du heute gern machen\? 🌷/), {
+      target: { value: 'Es mir gemütlich machen' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Speichern & los geht’s/ }))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    const key = Object.keys(stored.answers).find((entry: string) => entry.startsWith('intention-'))
+    expect(key).toBeDefined()
+    expect(stored.answers[key!]).toBe('Es mir gemütlich machen')
+  })
+
+  it('öffnet die Einstellungen und wechselt die Schriftart', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Erinnerungen/ }))
+    expect(screen.getByText(/Pop-ups erscheinen nur/)).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/Rund & freundlich/))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.font).toBe('round')
+  })
+
+  it('zeigt den Pomodoro-Timer mit Startfunktion', () => {
+    render(<App />)
+    expect(screen.getByLabelText('Pomodoro-Timer')).toBeTruthy()
+    expect(screen.getByText('45:00')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Start ▶️/ }))
+    expect(screen.getByRole('button', { name: /Pause ⏸️/ })).toBeTruthy()
   })
 })

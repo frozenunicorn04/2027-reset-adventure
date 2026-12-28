@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { GameState } from '../types'
+import type { FontChoice, GameState } from '../types'
 import { createInitialState, loadState, saveState, todayKey } from './logic'
 
 interface GameContextValue {
@@ -10,6 +10,11 @@ interface GameContextValue {
   setLowEnergy: (enabled: boolean) => void
   setBibleDay: (day: number) => void
   setChestReward: (chestIndex: number, reward: string) => void
+  setFont: (font: FontChoice) => void
+  setReminderTime: (id: string, time: string) => void
+  setReminderEnabled: (id: string, enabled: boolean) => void
+  setTimerSettings: (settings: Partial<GameState['timerSettings']>) => void
+  logTimer: (kind: 'focus' | 'break', minutes: number) => void
   importState: (state: GameState) => void
   resetAll: () => void
 }
@@ -48,6 +53,23 @@ export function GameProvider({ children }: { children: ReactNode }) {
           ...prev,
           chestRewards: { ...prev.chestRewards, [chestIndex]: reward },
         })),
+      setFont: (font) => setState((prev) => ({ ...prev, font })),
+      setReminderTime: (id, time) =>
+        setState((prev) => ({ ...prev, reminderTimes: { ...prev.reminderTimes, [id]: time } })),
+      setReminderEnabled: (id, enabled) =>
+        setState((prev) => ({ ...prev, reminderEnabled: { ...prev.reminderEnabled, [id]: enabled } })),
+      setTimerSettings: (settings) =>
+        setState((prev) => ({ ...prev, timerSettings: { ...prev.timerSettings, ...settings } })),
+      logTimer: (kind, minutes) =>
+        setState((prev) => {
+          const key = todayKey()
+          const entry = prev.timerLog[key] ?? { focusMin: 0, breakMin: 0, sessions: 0 }
+          const updated =
+            kind === 'focus'
+              ? { ...entry, focusMin: entry.focusMin + minutes, sessions: entry.sessions + 1 }
+              : { ...entry, breakMin: entry.breakMin + minutes }
+          return { ...prev, timerLog: { ...prev.timerLog, [key]: updated } }
+        }),
       importState: (imported) => setState(imported),
       resetAll: () => setState(createInitialState()),
     }),

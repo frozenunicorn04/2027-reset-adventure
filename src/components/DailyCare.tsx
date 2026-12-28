@@ -9,6 +9,8 @@ interface DailyCareProps {
 export function DailyCare({ onBack }: DailyCareProps) {
   const { state, toggleDailyCare } = useGame()
   const day = state.dailyCare[todayKey()] ?? {}
+  const intention = state.answers[`intention-${todayKey()}`]
+  const priority = state.answers[`priority-${todayKey()}`]
 
   return (
     <div className="daily-care">
@@ -22,6 +24,17 @@ export function DailyCare({ onBack }: DailyCareProps) {
           <p className="world-subtitle">Dein Alltag läuft parallel – und das ist genau richtig so.</p>
         </div>
       </header>
+      {intention && (
+        <p className="intention-banner">
+          ✨ Heute möchtest du: <strong>{intention}</strong>
+          {priority && (
+            <>
+              {' '}
+              · ⭐ Wichtigster Punkt: <strong>{priority}</strong>
+            </>
+          )}
+        </p>
+      )}
       <div className="daily-protection-note">
         <p>
           <strong>Daily Care ist kein Punktesystem.</strong> Essen, Schlafen, Pausen, Hygiene und Gebet geben

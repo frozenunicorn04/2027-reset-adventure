@@ -19,7 +19,7 @@ einige Rest-Funktionen (siehe „Bewusste Grenzen").
 ```bash
 npm install
 npm run dev      # Entwicklungsserver
-npm run test     # 27 Tests (Logik + UI-Smoke)
+npm run test     # 33 Tests (Logik + UI-Smoke)
 npm run build    # Typecheck + Produktions-Build
 ```
 
@@ -78,6 +78,16 @@ npm run build    # Typecheck + Produktions-Build
   Pause, Fortschritt, Ziel)
 - **Daily Care** (Morgen/Tag/Abend) – bewusst **ohne XP, ohne Quest-Bedingung, ohne Streaks**;
   Häkchen gelten nur für den jeweiligen Tag
+- **Care-Erinnerungen mit Liebe statt Druck** (⏰ Einstellungen): Morgen-Check mit abhakbarer
+  Checkliste (inkl. Tablette, Haare, Bett), Trink-Pausen, **vier kurze Hund-Runden**, Mittags-,
+  Hyperfokus- („Gibt es etwas anderes, das du eigentlich machen wolltest?") und Abend-Check;
+  alle Zeiten/Texten einzeln an/aus, Snooze-Funktion, kein zweimaliges Mahnen. Erscheinen nur
+  bei geöffneter App (bewusst ohne Server)
+- **Tages-Intention**: Beim ersten Öffnen des Tages „Was möchtest du heute gern machen?“ +
+  wichtigster Punkt, angezeigt in Daily Care
+- **Pomodoro-Timer** (45/10 einstellbar): Fokus- und Pausen werden pro Tag dokumentiert,
+  Abschluss-Pop-ups mit Pausen-Einladung; Timer überlebt Seiten-Reloads
+- **Drei Schriftarten** (Handschriftlich als Standard, rund, klassisch) und viele Emojis
 - **Low-Energy-Modus**: zeigt nur den jeweils nächsten Schritt
 - **Finale-Vorschau** „READY FOR 2027!" mit Abzeichen, XP und Rückblick
 - **Backup**: JSON-Export und -Import, dazu Reset-Funktion

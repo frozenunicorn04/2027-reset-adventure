@@ -8,6 +8,9 @@ import { WorldView } from './components/WorldView'
 import { DailyCare } from './components/DailyCare'
 import { Finale } from './components/Finale'
 import { Sidekick, type SidekickMood } from './components/Sidekick'
+import { ReminderCenter } from './components/ReminderCenter'
+import { FocusTimer } from './components/FocusTimer'
+import { SettingsModal } from './components/SettingsModal'
 
 type View = { name: 'map' } | { name: 'world'; worldId: string } | { name: 'daily' } | { name: 'finale' } | { name: 'plan' }
 
@@ -21,6 +24,7 @@ function greeting(): string {
 function Adventure() {
   const { state } = useGame()
   const [view, setView] = useState<View>({ name: 'map' })
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [mood, setMood] = useState<SidekickMood>('greeting')
   const [toast, setToast] = useState<string | null>(null)
   const [banner, setBanner] = useState(greeting)
@@ -69,12 +73,13 @@ function Adventure() {
   const displayMood: SidekickMood = state.lowEnergy && mood !== 'celebrating' ? 'calm' : mood
 
   return (
-    <div className={`app ${state.lowEnergy ? 'low-energy' : ''}`}>
+    <div className={`app font-${state.font} ${state.lowEnergy ? 'low-energy' : ''}`}>
       <Header
         worlds={WORLDS}
         state={state}
         onOpenDailyCare={() => setView({ name: 'daily' })}
         onOpenMap={() => setView({ name: 'map' })}
+        onOpenSettings={() => setSettingsOpen(true)}
       />
       {banner && view.name === 'map' && (
         <p className="sidekick-banner">
@@ -137,6 +142,9 @@ function Adventure() {
         )}
       </main>
       <Sidekick mood={displayMood} worlds={WORLDS} state={state} />
+      <ReminderCenter onOpenDailyCare={() => setView({ name: 'daily' })} />
+      <FocusTimer />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       {toast && (
         <div className="toast" role="status">
           {toast}

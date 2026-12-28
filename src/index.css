@@ -945,6 +945,193 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   margin: 0 1.1rem;
 }
 
+/* Fonts */
+.app.font-handwritten h1,
+.app.font-handwritten h2,
+.app.font-handwritten h3,
+.app.font-handwritten .brand,
+.app.font-handwritten .map-label-title,
+.app.font-handwritten .finale-title,
+.app.font-handwritten .finale-badge small {
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+.app.font-round h1,
+.app.font-round h2,
+.app.font-round h3,
+.app.font-round .brand,
+.app.font-round .map-label-title,
+.app.font-round .finale-title {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+.app.font-classic h1,
+.app.font-classic h2,
+.app.font-classic h3,
+.app.font-classic .brand,
+.app.font-classic .map-label-title,
+.app.font-classic .finale-title {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Reminders & settings */
+.reminder-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0.6rem;
+}
+
+.reminder-hint {
+  margin: 0 1.1rem;
+}
+
+.reminder-checklist {
+  padding: 0 1.1rem;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.reminder-list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 32vh;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.reminder-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.reminder-row-title {
+  flex: 1;
+}
+
+.reminder-row input[type='time'],
+.timer-settings-row input,
+.font-option input {
+  font: inherit;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+}
+
+.settings-modal {
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.settings-section {
+  padding: 0.6rem 1.1rem 0;
+}
+
+.settings-section h3 {
+  margin: 0.4rem 0;
+}
+
+.font-options {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.font-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.font-option small {
+  display: block;
+  color: var(--brown-soft);
+}
+
+.font-sample-handwritten span {
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+.font-sample-round span {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+.font-sample-classic span {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.timer-settings-row {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.timer-settings-row label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.timer-settings-row input {
+  width: 90px;
+}
+
+/* Focus timer */
+.focus-timer {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  background: var(--warm-white);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 4px 14px rgba(107, 79, 63, 0.18);
+}
+
+.timer-mode {
+  font-size: 0.75rem;
+  color: var(--brown-soft);
+}
+
+.timer-display {
+  font-size: 1.7rem;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timer-buttons button {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.intention-banner {
+  background: #f3ecdd;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+  margin: 1rem 0 0;
+}
+
 /* Low energy mode */
 .low-energy .bunny-greeting,
 .low-energy .bunny-happy,
@@ -988,6 +1175,13 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
 
   .toast {
     bottom: 6.5rem;
+  }
+
+  .focus-timer {
+    left: 0.5rem;
+    bottom: 6.5rem;
+    transform: scale(0.88);
+    transform-origin: bottom left;
   }
 
   .map-label {

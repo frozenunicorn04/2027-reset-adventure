@@ -1900,17 +1900,31 @@ export const WORLDS: World[] = [
   },
 ]
 
-export const DAILY_CARE_GROUPS = [
+export interface DailyCareItem {
+  id: string
+  label: string
+}
+
+export interface DailyCareGroup {
+  id: string
+  title: string
+  icon: string
+  items: DailyCareItem[]
+}
+
+export const DAILY_CARE_GROUPS: DailyCareGroup[] = [
   {
     id: 'morning',
     title: 'Morning Care',
     icon: '🌅',
     items: [
-      { id: 'mc-rise', label: 'Aufstehen & anziehen' },
-      { id: 'mc-teeth', label: 'Zähne putzen' },
-      { id: 'mc-care', label: 'Gesicht & Körperpflege' },
-      { id: 'mc-breakfast', label: 'Frühstück & trinken' },
-      { id: 'mc-prayer', label: 'Gebet & Bibelzeit' },
+      { id: 'mc-rise', label: 'Aufstehen & anziehen 👕' },
+      { id: 'mc-teeth', label: 'Zähne putzen 🪥' },
+      { id: 'mc-care', label: 'Gesicht & Körperpflege 🧼' },
+      { id: 'mc-hair', label: 'Haare machen 💇‍♀️' },
+      { id: 'mc-bed', label: 'Bett machen 🛏️' },
+      { id: 'mc-breakfast', label: 'Frühstück & trinken 🍳' },
+      { id: 'mc-prayer', label: 'Gebet & Bibelzeit 📖🕊️' },
     ],
   },
   {
@@ -1918,11 +1932,11 @@ export const DAILY_CARE_GROUPS = [
     title: 'Daily Care',
     icon: '☀️',
     items: [
-      { id: 'dc-food', label: 'Regelmäßig essen & trinken' },
-      { id: 'dc-meds', label: 'Medikamente gemäß bestehendem Plan' },
-      { id: 'dc-break', label: 'Pausen machen' },
-      { id: 'dc-air', label: 'Bewegung & frische Luft' },
-      { id: 'dc-energy', label: 'Auf Energie & Reize achten' },
+      { id: 'dc-food', label: 'Regelmäßig essen & trinken 🍽️💧' },
+      { id: 'dc-meds', label: 'Medikamente gemäß bestehendem Plan 💊' },
+      { id: 'dc-break', label: 'Pausen machen ⏸️' },
+      { id: 'dc-air', label: 'Bewegung & frische Luft 🌬️' },
+      { id: 'dc-energy', label: 'Auf Energie & Reize achten 🔋' },
     ],
   },
   {
@@ -1930,12 +1944,12 @@ export const DAILY_CARE_GROUPS = [
     title: 'Evening Care',
     icon: '🌙',
     items: [
-      { id: 'ec-tidy', label: 'Kleine Aufräumrunde (wenn möglich)' },
-      { id: 'ec-dinner', label: 'Abendessen' },
-      { id: 'ec-teeth', label: 'Zähne putzen' },
-      { id: 'ec-face', label: 'Gesichtspflege' },
-      { id: 'ec-rest', label: 'Zur Ruhe kommen' },
-      { id: 'ec-sleep', label: 'Schlafen' },
+      { id: 'ec-tidy', label: 'Kleine Aufräumrunde (wenn möglich) 🧹' },
+      { id: 'ec-dinner', label: 'Abendessen 🍲' },
+      { id: 'ec-teeth', label: 'Zähne putzen 🪥' },
+      { id: 'ec-face', label: 'Gesichtspflege 🧴' },
+      { id: 'ec-rest', label: 'Zur Ruhe kommen 😌' },
+      { id: 'ec-sleep', label: 'Schlafen 💤' },
     ],
   },
-] as const
+]

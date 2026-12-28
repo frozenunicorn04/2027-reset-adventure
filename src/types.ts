@@ -37,6 +37,14 @@ export interface World {
   previewGoals?: string[]
 }
 
+export type FontChoice = 'handwritten' | 'round' | 'classic'
+
+export interface TimerLogEntry {
+  focusMin: number
+  breakMin: number
+  sessions: number
+}
+
 export interface GameState {
   version: 1
   stepsDone: Record<string, boolean>
@@ -46,6 +54,11 @@ export interface GameState {
   startedAt: string
   bibleDay: number
   chestRewards: Record<string, string>
+  font: FontChoice
+  reminderTimes: Record<string, string>
+  reminderEnabled: Record<string, boolean>
+  timerSettings: { focusMin: number; breakMin: number; visible: boolean }
+  timerLog: Record<string, TimerLogEntry>
 }
 
 export const QUEST_TYPE_LABELS: Record<QuestType, string> = {

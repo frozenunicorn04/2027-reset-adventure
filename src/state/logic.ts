@@ -1,4 +1,5 @@
 import { isRequiredQuest, type GameState, type Quest, type World } from '../types'
+import { DEFAULT_REMINDER_ENABLED, DEFAULT_REMINDER_TIMES } from '../data/reminders'
 
 export const STORAGE_KEY = 'reset-adventure-2027:v1'
 export const XP_PER_LEVEL = 150
@@ -13,6 +14,11 @@ export function createInitialState(): GameState {
     startedAt: new Date().toISOString(),
     bibleDay: 1,
     chestRewards: {},
+    font: 'handwritten',
+    reminderTimes: { ...DEFAULT_REMINDER_TIMES },
+    reminderEnabled: { ...DEFAULT_REMINDER_ENABLED },
+    timerSettings: { focusMin: 45, breakMin: 10, visible: true },
+    timerLog: {},
   }
 }
 
@@ -126,6 +132,32 @@ export function parseState(raw: string): GameState {
       typeof candidate.chestRewards === 'object' && candidate.chestRewards !== null
         ? candidate.chestRewards
         : {},
+    font:
+      candidate.font === 'round' || candidate.font === 'classic' || candidate.font === 'handwritten'
+        ? candidate.font
+        : 'handwritten',
+    reminderTimes: {
+      ...DEFAULT_REMINDER_TIMES,
+      ...(typeof candidate.reminderTimes === 'object' && candidate.reminderTimes !== null
+        ? candidate.reminderTimes
+        : {}),
+    },
+    reminderEnabled: {
+      ...DEFAULT_REMINDER_ENABLED,
+      ...(typeof candidate.reminderEnabled === 'object' && candidate.reminderEnabled !== null
+        ? candidate.reminderEnabled
+        : {}),
+    },
+    timerSettings: {
+      focusMin:
+        typeof candidate.timerSettings?.focusMin === 'number' ? candidate.timerSettings.focusMin : 45,
+      breakMin:
+        typeof candidate.timerSettings?.breakMin === 'number' ? candidate.timerSettings.breakMin : 10,
+      visible:
+        typeof candidate.timerSettings?.visible === 'boolean' ? candidate.timerSettings.visible : true,
+    },
+    timerLog:
+      typeof candidate.timerLog === 'object' && candidate.timerLog !== null ? candidate.timerLog : {},
   }
 }
 

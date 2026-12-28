@@ -8,9 +8,10 @@ interface HeaderProps {
   state: GameState
   onOpenDailyCare: () => void
   onOpenMap: () => void
+  onOpenSettings: () => void
 }
 
-export function Header({ worlds, state, onOpenDailyCare, onOpenMap }: HeaderProps) {
+export function Header({ worlds, state, onOpenDailyCare, onOpenMap, onOpenSettings }: HeaderProps) {
   const { setLowEnergy, importState, resetAll } = useGame()
   const fileRef = useRef<HTMLInputElement>(null)
   const xp = totalXp(worlds, state)
@@ -53,6 +54,9 @@ export function Header({ worlds, state, onOpenDailyCare, onOpenMap }: HeaderProp
         </span>
       </div>
       <nav className="header-actions" aria-label="Aktionen">
+        <button type="button" onClick={onOpenSettings}>
+          ⏰ Erinnerungen
+        </button>
         <button type="button" onClick={onOpenDailyCare}>
           🫖 Daily Care
         </button>
