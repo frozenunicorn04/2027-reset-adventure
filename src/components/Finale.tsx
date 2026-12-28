@@ -1,0 +1,77 @@
+import type { GameState, World } from '../types'
+import { isWorldComplete, levelForXp, overallProgress, totalXp } from '../state/logic'
+
+interface FinaleProps {
+  worlds: World[]
+  state: GameState
+  onBack: () => void
+  onOpenPlan: () => void
+}
+
+export function Finale({ worlds, state, onBack, onOpenPlan }: FinaleProps) {
+  const xp = totalXp(worlds, state)
+  const progress = overallProgress(worlds, state)
+  const completedWorlds = worlds.filter((world) => isWorldComplete(world, state))
+  const preview = progress.percent < 100
+
+  return (
+    <div className="finale">
+      <button type="button" className="back-button" onClick={onBack}>
+        ← Zurück zur Spielkarte
+      </button>
+      {preview && (
+        <p className="planned-note">
+          ✨ <strong>Vorschau:</strong> Diese Abschlusszeremonie erscheint in voller Form, wenn alle ausgewählten
+          Hauptmissionen abgeschlossen sind. Aktueller Stand: {progress.percent} %. Geplant ist sie als echtes
+          Finale – nicht nur als „100 %“-Meldung.
+        </p>
+      )}
+      <div className="finale-card">
+        <p className="finale-kicker">The 2027 Reset Adventure</p>
+        <h1 className="finale-title">READY FOR 2027!</h1>
+        <p className="finale-subtitle">Du hast den Weg gegangen. Schritt für Schritt. In deinem Tempo.</p>
+        <div className="finale-badges" aria-label="Deine Welt-Abzeichen">
+          {worlds.map((world) => {
+            const complete = isWorldComplete(world, state)
+            return (
+              <div key={world.id} className={`finale-badge ${complete ? 'earned' : 'locked'}`} title={world.title}>
+                <span aria-hidden>{world.icon}</span>
+                <small>{complete ? world.title : '???'}</small>
+                {complete && <span className="badge-star">⭐</span>}
+              </div>
+            )
+          })}
+        </div>
+        <div className="finale-stats">
+          <div>
+            <strong>{progress.done}/{progress.total}</strong>
+            <span>Hauptmissionen</span>
+          </div>
+          <div>
+            <strong>{xp} XP</strong>
+            <span>Level {levelForXp(xp)}</span>
+          </div>
+          <div>
+            <strong>{completedWorlds.length}/{worlds.length}</strong>
+            <span>Welten abgeschlossen</span>
+          </div>
+        </div>
+        <blockquote className="finale-mallow">
+          <p>
+            „Schau mal, wie weit wir gekommen sind! 🐇 Du hast 2026 bewusst abgeschlossen, deine Welten der Reihe
+            nach bereist und einen Plan für 2027 geschaffen, der zu deinem echten Leben passt. Ich bin stolz auf
+            uns. Und jetzt: READY FOR 2027! 🌟“
+          </p>
+          <footer>— Mallow, dein Sidekick</footer>
+        </blockquote>
+        <button type="button" className="finale-plan-button" onClick={onOpenPlan}>
+          📜 Meinen fertigen 2027-Plan öffnen
+        </button>
+        <p className="save-hint">
+          Der 2027-Plan entsteht in Welt 10 gemeinsam mit dir. Diese Vorschau zeigt schon, wie das Finale einmal
+          aussehen soll – Abzeichen, XP, Rückblick und Mallow inklusive.
+        </p>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,59 @@
+export type QuestType = 'main' | 'mini' | 'discovery' | 'decision' | 'boss' | 'bonus'
+
+export interface QuestStep {
+  id: string
+  title: string
+}
+
+export interface ReflectionField {
+  id: string
+  label: string
+  hint?: string
+}
+
+export interface Quest {
+  id: string
+  title: string
+  description: string
+  purpose: string
+  type: QuestType
+  xp: number
+  steps: QuestStep[]
+  fields?: ReflectionField[]
+}
+
+export interface World {
+  id: string
+  number: number
+  title: string
+  subtitle: string
+  goal: string
+  intro: string
+  icon: string
+  color: string
+  quests: Quest[]
+  planned?: boolean
+  previewGoals?: string[]
+}
+
+export interface GameState {
+  version: 1
+  stepsDone: Record<string, boolean>
+  answers: Record<string, string>
+  dailyCare: Record<string, Record<string, boolean>>
+  lowEnergy: boolean
+  startedAt: string
+}
+
+export const QUEST_TYPE_LABELS: Record<QuestType, string> = {
+  main: 'Hauptmission',
+  mini: 'Mini-Quest',
+  discovery: 'Discovery',
+  decision: 'Entscheidung',
+  boss: 'Boss-Quest',
+  bonus: 'Bonus',
+}
+
+export function isRequiredQuest(quest: Quest): boolean {
+  return quest.type === 'main' || quest.type === 'boss'
+}
