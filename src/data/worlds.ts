@@ -1,6 +1,6 @@
 import type { World } from '../types'
 
-export const WORLDS: World[] = [
+const WORLDS_RAW: World[] = [
   {
     id: 'closing-chapters',
     number: 1,
@@ -1899,6 +1899,26 @@ export const WORLDS: World[] = [
     ],
   },
 ]
+
+const WORLD_ORDER = [
+  'closing-chapters',
+  'dreams-2027-planning',
+  'faith-spiritual-life',
+  'mind-personal-growth',
+  'health-selfcare',
+  'home-reset',
+  'digital-reset',
+  'life-organization',
+  'financial-reset',
+  'creativity-cozy-life',
+]
+
+const WORLDS_BY_ID = new Map(WORLDS_RAW.map((world) => [world.id, world]))
+
+export const WORLDS: World[] = WORLD_ORDER.map((id, index) => ({
+  ...WORLDS_BY_ID.get(id)!,
+  number: index + 1,
+}))
 
 export interface DailyCareItem {
   id: string

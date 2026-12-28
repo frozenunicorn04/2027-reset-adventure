@@ -20,7 +20,7 @@ Sidekick-Accessoires folgen.
 ```bash
 npm install
 npm run dev      # Entwicklungsserver
-npm run test     # 41 Tests (Logik + UI-Smoke)
+npm run test     # 44 Tests (Logik + UI-Smoke)
 npm run build    # Typecheck + Produktions-Build
 ```
 
@@ -94,10 +94,12 @@ npm run build    # Typecheck + Produktions-Build
 - **Backup**: JSON-Export und -Import, dazu Reset-Funktion
 - **Dynamischer Zeitplan** (📅): orientiert sich am echten Datum – morgen zeigt die App
   automatisch den nächsten Tag („Tag X deines Abenteuers“). Missionen pro Tag mit Status,
-  Öffnen-Link und Datumsfeld zum Verschieben. **Dezember (28.–31.12.) enthält nur, was vor 2027
-  erledigt sein soll** (Closing Chapters + analoge Kalender besorgen), **der Rest ist bis
-  spätestens 31.01.2027 verdichtet** mit Ruhetagen und Boss-Quests über zwei Tage. Der Plan ist
-  eine Einladung, kein Rennen
+  Öffnen-Link und Datumsfeld zum Verschieben. **Neue Weg-Reihenfolge:** Closing Chapters →
+  Dreams & 2027 Planning → Faith → Mind → Health → Home → Digital → Life → Financial →
+  Creativity. **Dezember (28.–31.12.) = Closing Chapters + Dreams & Planning komplett**
+  (31.12. weiterhin nur Closing), **Faith bis Creativity laufen bis spätestens 31.01.2027**
+  mit Ruhetagen. Extra-Energie-Tage bekommen eine **„Wenn du noch Zeit & Energie hast“-Zone**
+  mit Ein-Klick-„Heute einplanen“ – mehr schaffen ist immer erlaubt, nichts muss
 - **Aufgaben umbenennen** (✏️ direkt auf der Quest-Karte) und **im Zeitplan verschieben**
 - **Echtes Finale** bei 100 %: Konfetti, alle Abzeichen und eine **2027-Plan-Ansicht**, die sich
   aus den Antworten von Welt 10 füllt (Vision, Wort des Jahres, 7 Lebensbereiche, Januar …)

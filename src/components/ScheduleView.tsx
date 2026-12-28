@@ -35,6 +35,17 @@ export function ScheduleView({ onBack, onOpenWorld }: ScheduleViewProps) {
     document.getElementById(`day-${today}`)?.scrollIntoView?.({ block: 'center' })
   }, [today])
 
+  const upcoming = useMemo(() => {
+    return days
+      .flatMap((day) => day.assignments)
+      .filter((assignment) => {
+        if (assignment.date <= today) return false
+        const entry = questIndex.get(assignment.questId)
+        return entry ? !isQuestComplete(entry.quest, state) : false
+      })
+      .slice(0, 2)
+  }, [days, today, questIndex, state])
+
   return (
     <div className="schedule-view">
       <button type="button" className="back-button" onClick={onBack}>
@@ -55,6 +66,37 @@ export function ScheduleView({ onBack, onOpenWorld }: ScheduleViewProps) {
         <strong> der Januar</strong> für den Rest, verdichtet bis spätestens 31.01. Alles lässt sich per Datumsfeld
         verschieben – <strong>der Plan ist eine Einladung, kein Rennen.</strong> Was zu viel wird, schiebst du einfach. 💛
       </p>
+      {upcoming.length > 0 && (
+        <section className="schedule-extra">
+          <h3>✨ Wenn du heute noch Zeit & Energie hast</h3>
+          <p className="schedule-note">
+            Du darfst jederzeit mehr machen als geplant – ein Klick plant die Mission für heute ein. Nichts muss, alles darf. 💛
+          </p>
+          <ul className="schedule-quests">
+            {upcoming.map((assignment) => {
+              const entry = questIndex.get(assignment.questId)!
+              const title = questTitle(entry.quest, state)
+              const key = assignmentKey(assignment.questId, assignment.part)
+              return (
+                <li key={key} className="schedule-quest">
+                  <div className="schedule-quest-main">
+                    <strong>
+                      {title}
+                      {assignment.part === 2 ? ' (Fortsetzung)' : ''}
+                    </strong>
+                    <small>
+                      {entry.worldTitle} · geplant: {formatGermanDate(assignment.date)}
+                    </small>
+                  </div>
+                  <button type="button" onClick={() => setScheduleMove(key, today)}>
+                    Heute einplanen ➕
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
       <div className="schedule-days">
         {days.map((day) => {
           const isToday = day.date === today

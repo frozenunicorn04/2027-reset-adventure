@@ -1,11 +1,14 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
-import { STORAGE_KEY, createInitialState } from './state/logic'
+import { STORAGE_KEY, createInitialState, todayKey } from './state/logic'
 import { WORLDS } from './data/worlds'
 import { isRequiredQuest } from './types'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 beforeAll(() => {
   const proto = (window.SVGElement ?? window.Element).prototype as unknown as Record<string, unknown>
@@ -89,9 +92,9 @@ describe('App Smoke-Tests', () => {
     expect(screen.getByText(/Diese Abschlusszeremonie erscheint/)).toBeTruthy()
   })
 
-  it('zeigt den punktfreien Bibel-Begleiter in Welt 2', () => {
+  it('zeigt den punktfreien Bibel-Begleiter in der Faith-Welt', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: 'Welt 2: Faith & Spiritual Life' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 3: Faith & Spiritual Life' }))
     expect(screen.getAllByText(/Bibel-Begleiter/).length).toBeGreaterThan(0)
     expect(screen.getByText(/Tag 1 von 365/)).toBeTruthy()
     expect(screen.getAllByText(/1\. Mose/).length).toBeGreaterThan(0)
@@ -174,5 +177,15 @@ describe('App Smoke-Tests', () => {
     expect(screen.getByText(/Du hast es wirklich geschafft/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Meinen fertigen 2027-Plan öffnen/ }))
     expect(screen.getByText(/Ein Jahr voll GNADE/)).toBeTruthy()
+  })
+
+  it('schlägt flexible Zusatz-Missionen vor und plant sie für heute ein', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-28T12:00:00') })
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zeitplan/ }))
+    expect(screen.getByText(/Wenn du heute noch Zeit & Energie hast/)).toBeTruthy()
+    fireEvent.click(screen.getAllByRole('button', { name: /Heute einplanen/ })[0])
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(Object.values(stored.scheduleMoves)).toContain(todayKey())
   })
 })

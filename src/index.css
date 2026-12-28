@@ -1152,6 +1152,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   margin-top: 1rem;
 }
 
+.schedule-extra {
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+  border: 2px dashed var(--gold);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  margin-top: 1rem;
+}
+
+.schedule-extra h3 {
+  margin: 0 0 0.3rem;
+}
+
 .schedule-day {
   background: var(--warm-white);
   border: 1.5px solid var(--line);

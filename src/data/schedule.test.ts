@@ -54,4 +54,36 @@ describe('Reset-Zeitplan', () => {
     const january = days.filter((day) => day.date.startsWith('2027-01'))
     expect(january.some((day) => day.assignments.some((assignment) => assignment.questId === 'kalender-analog'))).toBe(false)
   })
+
+  it('folgt der neuen Weg-Reihenfolge und plant Dreams & Planning im Dezember', () => {
+    expect(WORLDS.map((world) => world.id)).toEqual([
+      'closing-chapters',
+      'dreams-2027-planning',
+      'faith-spiritual-life',
+      'mind-personal-growth',
+      'health-selfcare',
+      'home-reset',
+      'digital-reset',
+      'life-organization',
+      'financial-reset',
+      'creativity-cozy-life',
+    ])
+    expect(WORLDS.map((world) => world.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+    const decemberIds = days
+      .filter((day) => day.date.startsWith('2026-12'))
+      .flatMap((day) => day.assignments.map((assignment) => assignment.questId))
+    expect(decemberIds).toContain('lebensvision-wort')
+    expect(decemberIds).toContain('vision-board')
+    expect(decemberIds).toContain('ziele-7-lebensbereiche')
+    expect(decemberIds).toContain('januar-plan')
+
+    const januaryIds = days
+      .filter((day) => day.date.startsWith('2027-01'))
+      .flatMap((day) => day.assignments.map((assignment) => assignment.questId))
+    expect(januaryIds).not.toContain('lebensvision-wort')
+    expect(januaryIds).not.toContain('vision-board')
+    const firstJanuary = days.find((day) => day.date === '2027-01-02')
+    expect(firstJanuary!.assignments[0].questId).toBe('glaubensvision-2027')
+  })
 })

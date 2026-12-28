@@ -28,9 +28,21 @@ export function assignmentKey(questId: string, part: number): string {
 
 function decemberDays(): ScheduleDay[] {
   const plan: { date: string; questIds: string[]; note?: string; rest?: boolean }[] = [
-    { date: '2026-12-28', questIds: ['memory-lane', 'year-in-review'], note: 'Ankommen & Erinnerungen sammeln 🕯️' },
-    { date: '2026-12-29', questIds: ['gratitude-garden', 'unfinished-business'], note: 'Dankbarkeit & Offenes sortieren 🌷' },
-    { date: '2026-12-30', questIds: ['leave-it-behind', 'dear-future-me', 'kalender-analog'], note: 'Loslassen, Brief an dich & analoge Kalender besorgen, damit sie am 1.1. bereit liegen 💌📅' },
+    {
+      date: '2026-12-28',
+      questIds: ['memory-lane', 'year-in-review', 'lebensvision-wort', 'vision-board', 'bucket-list-projekte'],
+      note: 'Ankommen, Erinnerungen & deine Vision für 2027 🕯️🌠',
+    },
+    {
+      date: '2026-12-29',
+      questIds: ['gratitude-garden', 'unfinished-business', 'ziele-7-lebensbereiche', 'beziehungen-gemeinschaft-2027', 'saisonale-quartalsplanung'],
+      note: 'Dankbarkeit, Offenes & deine 7 Lebensbereiche 🌷🎯 (Ziele Teil 1)',
+    },
+    {
+      date: '2026-12-30',
+      questIds: ['leave-it-behind', 'dear-future-me', 'kalender-analog', 'ziele-7-lebensbereiche', 'januar-plan', 'erste-schritte-jahreskalender'],
+      note: 'Loslassen, Brief, analoge Kalender, Ziele (Teil 2) & Januar-Plan – viel heute, Pausen einplanen 💛💌📅',
+    },
     { date: '2026-12-31', questIds: ['into-gods-hands', 'time-capsule'], note: 'Nur Closing Chapters – 2026 bewusst abschließen. 🕯️🕊️' },
     { date: '2027-01-01', questIds: [], rest: true, note: 'Neues Jahr ohne Reset-Druck – nur Daily Care und Träumen. 🌟🛋️' },
   ]
@@ -38,14 +50,20 @@ function decemberDays(): ScheduleDay[] {
     date: entry.date,
     rest: entry.rest ?? false,
     note: entry.note,
-    assignments: entry.questIds.map((questId) => ({ date: entry.date, questId, part: 1 })),
+    assignments: entry.questIds.map((questId) => ({
+      date: entry.date,
+      questId,
+      part: questId === 'ziele-7-lebensbereiche' ? (entry.date === '2026-12-29' ? 1 : 2) : 1,
+    })),
   }))
 }
 
 export function buildSchedule(): ScheduleDay[] {
   const days = decemberDays()
   const slots: { quest: Quest; part: number; worldId: string }[] = []
-  for (const world of WORLDS.slice(1)) {
+  for (const world of WORLDS.filter(
+    (entry) => !['closing-chapters', 'dreams-2027-planning'].includes(entry.id),
+  )) {
     for (const quest of world.quests) {
       if (!isRequiredQuest(quest) || quest.id === 'kalender-analog') continue
       const parts = quest.type === 'boss' ? 2 : 1
