@@ -1,9 +1,14 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
-import { STORAGE_KEY } from './state/logic'
+import { STORAGE_KEY, createInitialState, todayKey } from './state/logic'
+import { WORLDS } from './data/worlds'
+import { isRequiredQuest } from './types'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 beforeAll(() => {
   const proto = (window.SVGElement ?? window.Element).prototype as unknown as Record<string, unknown>
@@ -58,7 +63,7 @@ describe('App Smoke-Tests', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: /Daily Care/ }))
     expect(screen.getByText(/Daily Care ist kein Punktesystem/)).toBeTruthy()
-    fireEvent.click(screen.getAllByLabelText('Zähne putzen')[0])
+    fireEvent.click(screen.getAllByLabelText(/Zähne putzen/)[0])
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
     const day = Object.values(stored.dailyCare)[0] as Record<string, boolean>
     expect(Object.values(day).some(Boolean)).toBe(true)
@@ -85,5 +90,102 @@ describe('App Smoke-Tests', () => {
     fireEvent.click(screen.getByRole('button', { name: /Finale-Vorschau/ }))
     expect(screen.getByText('READY FOR 2027!')).toBeTruthy()
     expect(screen.getByText(/Diese Abschlusszeremonie erscheint/)).toBeTruthy()
+  })
+
+  it('zeigt den punktfreien Bibel-Begleiter in der Faith-Welt', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 3: Faith & Spiritual Life' }))
+    expect(screen.getAllByText(/Bibel-Begleiter/).length).toBeGreaterThan(0)
+    expect(screen.getByText(/Tag 1 von 365/)).toBeTruthy()
+    expect(screen.getAllByText(/1\. Mose/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/ohne XP/).length).toBeGreaterThan(0)
+  })
+
+  it('öffnet eine Schatztruhe mit Hinweis und Belohnungsfeld', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Schatztruhe 1/ }))
+    expect(screen.getByText(/Diese Truhe öffnet sich bei/)).toBeTruthy()
+    expect(screen.getByLabelText(/Deine Belohnung für diese Truhe/)).toBeTruthy()
+  })
+
+  it('begrüßt mit der Tages-Intention und speichert sie', () => {
+    render(<App />)
+    fireEvent.change(screen.getByLabelText(/Was möchtest du heute gern machen\? 🌷/), {
+      target: { value: 'Es mir gemütlich machen' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Speichern & los geht’s/ }))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    const key = Object.keys(stored.answers).find((entry: string) => entry.startsWith('intention-'))
+    expect(key).toBeDefined()
+    expect(stored.answers[key!]).toBe('Es mir gemütlich machen')
+  })
+
+  it('öffnet die Einstellungen und wechselt die Schriftart', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Erinnerungen/ }))
+    expect(screen.getByText(/Pop-ups erscheinen nur/)).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/Rund & freundlich/))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.font).toBe('round')
+  })
+
+  it('zeigt den Pomodoro-Timer mit Startfunktion', () => {
+    render(<App />)
+    expect(screen.getByLabelText('Pomodoro-Timer')).toBeTruthy()
+    expect(screen.getByText('45:00')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Start ▶️/ }))
+    expect(screen.getByRole('button', { name: /Pause ⏸️/ })).toBeTruthy()
+  })
+
+  it('öffnet den Zeitplan mit echtem Datum und verschiebt Missionen', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zeitplan/ }))
+    expect(screen.getByText(/Dein Reset-Zeitplan/)).toBeTruthy()
+    expect(screen.getByText(/Heute ist/)).toBeTruthy()
+    const dateInput = screen.getAllByLabelText(/Verschieben:/)[0]
+    fireEvent.change(dateInput, { target: { value: '2027-02-01' } })
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(Object.values(stored.scheduleMoves)).toContain('2027-02-01')
+  })
+
+  it('benennt eine Quest um und speichert den neuen Titel', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 1: Closing Chapters' }))
+    fireEvent.click(screen.getByRole('button', { name: /Memory Lane umbenennen/ }))
+    fireEvent.change(screen.getByLabelText('Neuer Quest-Titel'), {
+      target: { value: 'Meine Erinnerungsreise' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /Speichern 💾/ }))
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.customTitles['memory-lane']).toBe('Meine Erinnerungsreise')
+    expect(screen.getAllByText(/Meine Erinnerungsreise/).length).toBeGreaterThan(0)
+  })
+
+  it('zeigt das echte Finale mit Plan bei 100 % Fortschritt', () => {
+    const state = createInitialState()
+    for (const world of WORLDS) {
+      for (const quest of world.quests) {
+        if (!isRequiredQuest(quest)) continue
+        for (const step of quest.steps) state.stepsDone[step.id] = true
+      }
+    }
+    state.answers['lw-vision'] = 'Ein Jahr voll GNADE.'
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zum großen Finale/ }))
+    expect(screen.queryByText(/Diese Abschlusszeremonie erscheint/)).toBeNull()
+    expect(screen.getByText(/Du hast es wirklich geschafft/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Meinen fertigen 2027-Plan öffnen/ }))
+    expect(screen.getByText(/Ein Jahr voll GNADE/)).toBeTruthy()
+  })
+
+  it('schlägt flexible Zusatz-Missionen vor und plant sie für heute ein', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-28T12:00:00') })
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Zeitplan/ }))
+    expect(screen.getByText(/Wenn du heute noch Zeit & Energie hast/)).toBeTruthy()
+    fireEvent.click(screen.getAllByRole('button', { name: /Heute einplanen/ })[0])
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(Object.values(stored.scheduleMoves)).toContain(todayKey())
   })
 })

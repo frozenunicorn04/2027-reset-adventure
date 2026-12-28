@@ -1,15 +1,26 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { WORLDS } from './data/worlds'
 import { GameProvider, useGame } from './state/GameContext'
-import { completedQuests, isWorldComplete, nextAction, overallProgress } from './state/logic'
+import { completedQuests, isWorldComplete, nextAction, questTitle } from './state/logic'
 import { Header } from './components/Header'
 import { WorldMap } from './components/WorldMap'
 import { WorldView } from './components/WorldView'
 import { DailyCare } from './components/DailyCare'
 import { Finale } from './components/Finale'
 import { Sidekick, type SidekickMood } from './components/Sidekick'
+import { ReminderCenter } from './components/ReminderCenter'
+import { FocusTimer } from './components/FocusTimer'
+import { SettingsModal } from './components/SettingsModal'
+import { ScheduleView } from './components/ScheduleView'
+import { PlanView } from './components/PlanView'
 
-type View = { name: 'map' } | { name: 'world'; worldId: string } | { name: 'daily' } | { name: 'finale' } | { name: 'plan' }
+type View =
+  | { name: 'map' }
+  | { name: 'world'; worldId: string }
+  | { name: 'daily' }
+  | { name: 'finale' }
+  | { name: 'plan' }
+  | { name: 'schedule' }
 
 function greeting(): string {
   const hour = new Date().getHours()
@@ -21,22 +32,27 @@ function greeting(): string {
 function Adventure() {
   const { state } = useGame()
   const [view, setView] = useState<View>({ name: 'map' })
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [mood, setMood] = useState<SidekickMood>('greeting')
   const [toast, setToast] = useState<string | null>(null)
   const [banner, setBanner] = useState(greeting)
   const prevCompleted = useRef(0)
-  const prevWorlds = useRef(0)
+  const prevWorlds = useRef<string[]>([])
 
-  const completed = completedQuests(WORLDS, state)
-  const progress = overallProgress(WORLDS, state)
+  const completed = useMemo(() => completedQuests(WORLDS, state), [state])
   const action = nextAction(WORLDS, state)
-  const worldsDone = WORLDS.filter((world) => isWorldComplete(world, state)).length
+  const completedWorldIds = WORLDS.filter((world) => isWorldComplete(world, state)).map((world) => world.id)
+  const completedWorldsKey = completedWorldIds.join(',')
 
   useEffect(() => {
     if (completed.length > prevCompleted.current) {
       const latest = completed[completed.length - 1]
       setMood('celebrating')
-      setToast(`Geschafft! „${latest.title}“ ist erledigt – +${latest.xp} XP. Ein weiterer Schritt auf unserem Weg! 🎉`)
+      setToast(
+        latest.xp > 0
+          ? `Geschafft! „${questTitle(latest, state)}“ ist erledigt – +${latest.xp} XP. Ein weiterer Schritt auf unserem Weg! 🎉`
+          : `Geschafft! „${questTitle(latest, state)}“ ist erledigt – ohne XP, aber mit ganz viel Herz. 🕊️💛`,
+      )
       const timer = setTimeout(() => {
         setMood('happy')
         setToast(null)
@@ -45,28 +61,37 @@ function Adventure() {
       return () => clearTimeout(timer)
     }
     prevCompleted.current = completed.length
-  }, [completed])
+  }, [completed, state])
 
   useEffect(() => {
-    if (worldsDone > prevWorlds.current && worldsDone > 0) {
-      setToast(`Eine ganze Welt abgeschlossen! Schau mal, wie weit wir schon gekommen sind. ⭐`)
-      const timer = setTimeout(() => setToast(null), 6000)
-      prevWorlds.current = worldsDone
-      return () => clearTimeout(timer)
-    }
-    prevWorlds.current = worldsDone
-  }, [worldsDone])
+    const ids = completedWorldsKey ? completedWorldsKey.split(',') : []
+    const previous = prevWorlds.current
+    const newly = ids.filter((id) => !previous.includes(id))
+    prevWorlds.current = ids
+    if (newly.length === 0) return
+    const world = WORLDS.find((w) => w.id === newly[newly.length - 1])
+    const next = world ? WORLDS.find((w) => w.number === world.number + 1) : undefined
+    setToast(
+      next
+        ? `Welt abgeschlossen! 🔓 Sanft freigeschaltet: „${next.title}“ – du kannst aber jederzeit jede Welt öffnen. ⭐`
+        : 'Eine ganze Welt abgeschlossen! Schau mal, wie weit wir schon gekommen sind. ⭐',
+    )
+    const timer = setTimeout(() => setToast(null), 6000)
+    return () => clearTimeout(timer)
+  }, [completedWorldsKey])
 
   const world = view.name === 'world' ? WORLDS.find((w) => w.id === view.worldId) : undefined
   const displayMood: SidekickMood = state.lowEnergy && mood !== 'celebrating' ? 'calm' : mood
 
   return (
-    <div className={`app ${state.lowEnergy ? 'low-energy' : ''}`}>
+    <div className={`app font-${state.font} ${state.lowEnergy ? 'low-energy' : ''}`}>
       <Header
         worlds={WORLDS}
         state={state}
         onOpenDailyCare={() => setView({ name: 'daily' })}
         onOpenMap={() => setView({ name: 'map' })}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSchedule={() => setView({ name: 'schedule' })}
       />
       {banner && view.name === 'map' && (
         <p className="sidekick-banner">
@@ -87,7 +112,7 @@ function Adventure() {
               >
                 🐾 <strong>Weiter geht's:</strong> {action.stepTitle}{' '}
                 <em>
-                  ({action.world.title} → {action.quest.title})
+                  ({action.world.title} → {questTitle(action.quest, state)})
                 </em>
               </button>
             )}
@@ -103,6 +128,12 @@ function Adventure() {
           <WorldView world={world} worlds={WORLDS} state={state} onBack={() => setView({ name: 'map' })} />
         )}
         {view.name === 'daily' && <DailyCare onBack={() => setView({ name: 'map' })} />}
+        {view.name === 'schedule' && (
+          <ScheduleView
+            onBack={() => setView({ name: 'map' })}
+            onOpenWorld={(worldId) => setView({ name: 'world', worldId })}
+          />
+        )}
         {view.name === 'finale' && (
           <Finale
             worlds={WORLDS}
@@ -111,24 +142,12 @@ function Adventure() {
             onOpenPlan={() => setView({ name: 'plan' })}
           />
         )}
-        {view.name === 'plan' && (
-          <div className="world-view">
-            <button type="button" className="back-button" onClick={() => setView({ name: 'finale' })}>
-              ← Zurück zum Finale
-            </button>
-            <section className="planned-note">
-              <h2>📜 Dein 2027-Plan</h2>
-              <p>
-                Dein fertiger Plan entsteht in <strong>Welt 10: Dreams & 2027 Planning</strong> – mit Vision, Zielen
-                für deine sieben Lebensbereiche, Quartalsplanung und einem realistischen Januar. Diese Seite füllt
-                sich im Laufe des Abenteuers automatisch mit deinen Ergebnissen.
-              </p>
-              <p className="save-hint">Aktueller Gesamtfortschritt: {progress.percent} %.</p>
-            </section>
-          </div>
-        )}
+        {view.name === 'plan' && <PlanView onBack={() => setView({ name: 'finale' })} />}
       </main>
       <Sidekick mood={displayMood} worlds={WORLDS} state={state} />
+      <ReminderCenter onOpenDailyCare={() => setView({ name: 'daily' })} />
+      <FocusTimer />
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       {toast && (
         <div className="toast" role="status">
           {toast}

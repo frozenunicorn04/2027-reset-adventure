@@ -4,6 +4,7 @@ import {
   levelForXp,
   nextAction,
   overallProgress,
+  questTitle,
   totalXp,
   worldProgress,
 } from '../state/logic'
@@ -110,7 +111,7 @@ export function Sidekick({ mood, worlds, state }: SidekickProps) {
         ask(
           'Was ist meine nächste Aufgabe?',
           action
-            ? `Dein nächster kleiner Schritt in „${action.world.title}“ → „${action.quest.title}“: ${action.stepTitle}. Nur dieser eine Schritt – der Rest darf warten.`
+            ? `Dein nächster kleiner Schritt in „${action.world.title}“ → „${questTitle(action.quest, state)}“: ${action.stepTitle}. Nur dieser eine Schritt – der Rest darf warten.`
             : 'Alle bisher definierten Hauptmissionen sind geschafft. Wow! Wir schauen gemeinsam, was als Nächstes dran ist.',
         )
         break

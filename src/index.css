@@ -169,14 +169,114 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
 
 /* World map */
 .world-map-wrapper {
-  margin-top: 0.5rem;
+  max-width: 640px;
+  margin: 1rem auto 0;
+}
+
+.map-canvas {
+  position: relative;
+}
+
+.map-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-label {
+  position: absolute;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  background: rgba(253, 246, 238, 0.94);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.35rem 0.6rem;
+  max-width: 190px;
+  box-shadow: 0 2px 8px rgba(107, 79, 63, 0.1);
+}
+
+.map-label.left {
+  text-align: left;
+}
+
+.map-label.right {
+  text-align: right;
+}
+
+.map-label.faith {
+  border-color: var(--gold);
+  background: rgba(247, 236, 221, 0.96);
+}
+
+.map-label-title {
+  display: block;
+  border: none;
+  background: none;
+  padding: 0;
+  font-weight: bold;
+  font-size: 0.85rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.map-label-title:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.map-label-status {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--brown-soft);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.map-finale-label {
+  transform: translate(-50%, -50%);
+  left: 50%;
+  max-width: none;
+  white-space: nowrap;
+  border-color: var(--gold);
+  background: rgba(247, 236, 221, 0.97);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.player-bubble {
+  position: absolute;
+  transform: translate(-50%, -160%);
+  background: var(--warm-white);
+  border: 1.5px solid var(--gold);
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: left 0.8s ease, top 0.8s ease;
+}
+
+.current-ring {
+  animation: ring-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+
+.chest.open {
+  filter: drop-shadow(0 0 6px rgba(201, 164, 92, 0.8));
 }
 
 .world-map {
   width: 100%;
   height: auto;
   display: block;
-  background: linear-gradient(180deg, #fbf5ec 0%, #f6ecdd 100%);
   border: 1.5px solid var(--line);
   border-radius: 20px;
 }
@@ -325,6 +425,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   color: var(--gold);
   font-weight: bold;
   white-space: nowrap;
+}
+
+.quest-phase {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--gold);
+  background: #f3ecdd;
+  border: 1px solid var(--gold);
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
 }
 
 .quest-description {
@@ -726,6 +837,520 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   line-height: 1.5;
 }
 
+/* Bible companion */
+.bible-companion {
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.bible-companion h3 {
+  margin: 0 0 0.3rem;
+}
+
+.bible-companion-sub {
+  font-size: 0.9rem;
+  color: var(--brown-soft);
+  margin: 0.2rem 0 0.8rem;
+}
+
+.bible-day {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.6rem 0;
+}
+
+.bible-day-current {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+}
+
+.bible-day-current span {
+  font-size: 0.95rem;
+}
+
+.bible-jump {
+  max-width: 230px;
+}
+
+.bible-jump input,
+.chest-reward input {
+  font: inherit;
+  padding: 0.45rem 0.65rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: var(--brown);
+}
+
+/* Chest modal */
+.chest-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(107, 79, 63, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 1rem;
+}
+
+.chest-modal {
+  background: var(--warm-white);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  max-width: 420px;
+  width: 100%;
+  padding-bottom: 1rem;
+  box-shadow: 0 10px 40px rgba(107, 79, 63, 0.35);
+}
+
+.chest-message {
+  padding: 0 1.1rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.chest-verse {
+  margin: 0 1.1rem 1rem;
+  padding: 0.8rem 1rem;
+  background: #f7e8ec;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.chest-verse footer {
+  margin-top: 0.4rem;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--brown-soft);
+}
+
+.chest-reward {
+  margin: 0 1.1rem 0.6rem;
+}
+
+.chest-modal .save-hint {
+  margin: 0 1.1rem;
+}
+
+/* Fonts */
+.app.font-handwritten h1,
+.app.font-handwritten h2,
+.app.font-handwritten h3,
+.app.font-handwritten .brand,
+.app.font-handwritten .map-label-title,
+.app.font-handwritten .finale-title,
+.app.font-handwritten .finale-badge small {
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+.app.font-round h1,
+.app.font-round h2,
+.app.font-round h3,
+.app.font-round .brand,
+.app.font-round .map-label-title,
+.app.font-round .finale-title {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+.app.font-classic h1,
+.app.font-classic h2,
+.app.font-classic h3,
+.app.font-classic .brand,
+.app.font-classic .map-label-title,
+.app.font-classic .finale-title {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Reminders & settings */
+.reminder-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0.6rem;
+}
+
+.reminder-hint {
+  margin: 0 1.1rem;
+}
+
+.reminder-checklist {
+  padding: 0 1.1rem;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.reminder-list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 32vh;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.reminder-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.reminder-row-title {
+  flex: 1;
+}
+
+.reminder-row input[type='time'],
+.timer-settings-row input,
+.font-option input {
+  font: inherit;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+}
+
+.settings-modal {
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.settings-section {
+  padding: 0.6rem 1.1rem 0;
+}
+
+.settings-section h3 {
+  margin: 0.4rem 0;
+}
+
+.font-options {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.font-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.font-option small {
+  display: block;
+  color: var(--brown-soft);
+}
+
+.font-sample-handwritten span {
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+}
+
+.font-sample-round span {
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+.font-sample-classic span {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.timer-settings-row {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.timer-settings-row label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.timer-settings-row input {
+  width: 90px;
+}
+
+/* Focus timer */
+.focus-timer {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  background: var(--warm-white);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 4px 14px rgba(107, 79, 63, 0.18);
+}
+
+.timer-mode {
+  font-size: 0.75rem;
+  color: var(--brown-soft);
+}
+
+.timer-display {
+  font-size: 1.7rem;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timer-buttons button {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.intention-banner {
+  background: #f3ecdd;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+  margin: 1rem 0 0;
+}
+
+/* Schedule */
+.header-date {
+  font-size: 0.8rem;
+  color: var(--brown-soft);
+}
+
+.schedule-intro {
+  line-height: 1.55;
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+}
+
+.schedule-days {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.schedule-extra {
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+  border: 2px dashed var(--gold);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  margin-top: 1rem;
+}
+
+.schedule-extra h3 {
+  margin: 0 0 0.3rem;
+}
+
+.schedule-day {
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+}
+
+.schedule-day.today {
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(201, 164, 92, 0.25);
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+}
+
+.schedule-day.rest {
+  background: #f2efe4;
+  border-style: dashed;
+}
+
+.schedule-day.past {
+  opacity: 0.75;
+}
+
+.schedule-day-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.today-badge,
+.rest-badge {
+  font-size: 0.72rem;
+  background: var(--gold);
+  color: #fff;
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+}
+
+.rest-badge {
+  background: var(--brown-soft);
+}
+
+.schedule-note {
+  font-size: 0.85rem;
+  color: var(--brown-soft);
+  margin: 0.35rem 0;
+}
+
+.schedule-quests {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.schedule-quest {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+.schedule-quest-main {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+}
+
+.schedule-quest-main small {
+  color: var(--brown-soft);
+}
+
+.schedule-quest input[type='date'] {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+}
+
+.schedule-quest button {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+}
+
+/* Title editing */
+.title-edit-button {
+  font-size: 0.85rem;
+  margin-left: 0.3rem;
+}
+
+.title-edit {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.title-edit input {
+  flex: 1;
+  min-width: 160px;
+  font: inherit;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+}
+
+/* Finale confetti & plan */
+.finale {
+  position: relative;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  top: -2rem;
+  font-size: 1.6rem;
+  animation: confetti-fall 4.5s ease-in infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-2rem) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(340deg); opacity: 0.7; }
+}
+
+.finale-real .finale-card {
+  box-shadow: 0 10px 40px rgba(201, 164, 92, 0.35);
+}
+
+.plan-section {
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+}
+
+.plan-section h3 {
+  margin-top: 0;
+}
+
+.plan-text {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.plan-word {
+  text-align: center;
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fdf6ee, #f7e8ec);
+}
+
+.plan-word-text {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--gold);
+  margin: 0.2rem 0;
+}
+
+.plan-goals {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plan-goals li {
+  display: grid;
+  gap: 0.2rem;
+}
+
 /* Low energy mode */
 .low-energy .bunny-greeting,
 .low-energy .bunny-happy,
@@ -769,6 +1394,32 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
 
   .toast {
     bottom: 6.5rem;
+  }
+
+  .focus-timer {
+    left: 0.5rem;
+    bottom: 6.5rem;
+    transform: scale(0.88);
+    transform-origin: bottom left;
+  }
+
+  .map-label {
+    max-width: 128px;
+    padding: 0.25rem 0.45rem;
+    border-radius: 10px;
+  }
+
+  .map-label-title {
+    font-size: 0.72rem;
+  }
+
+  .map-label-status {
+    font-size: 0.6rem;
+  }
+
+  .map-finale-label {
+    font-size: 0.8rem;
+    max-width: none;
   }
 }
 

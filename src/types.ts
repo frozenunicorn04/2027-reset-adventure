@@ -18,6 +18,7 @@ export interface Quest {
   purpose: string
   type: QuestType
   xp: number
+  phase?: string
   steps: QuestStep[]
   fields?: ReflectionField[]
 }
@@ -36,6 +37,14 @@ export interface World {
   previewGoals?: string[]
 }
 
+export type FontChoice = 'handwritten' | 'round' | 'classic'
+
+export interface TimerLogEntry {
+  focusMin: number
+  breakMin: number
+  sessions: number
+}
+
 export interface GameState {
   version: 1
   stepsDone: Record<string, boolean>
@@ -43,6 +52,15 @@ export interface GameState {
   dailyCare: Record<string, Record<string, boolean>>
   lowEnergy: boolean
   startedAt: string
+  bibleDay: number
+  chestRewards: Record<string, string>
+  font: FontChoice
+  reminderTimes: Record<string, string>
+  reminderEnabled: Record<string, boolean>
+  timerSettings: { focusMin: number; breakMin: number; visible: boolean }
+  timerLog: Record<string, TimerLogEntry>
+  scheduleMoves: Record<string, string>
+  customTitles: Record<string, string>
 }
 
 export const QUEST_TYPE_LABELS: Record<QuestType, string> = {

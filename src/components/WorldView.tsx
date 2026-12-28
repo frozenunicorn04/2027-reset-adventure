@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import type { GameState, Quest, World } from '../types'
 import { QUEST_TYPE_LABELS } from '../types'
-import { isQuestComplete, nextAction, worldProgress } from '../state/logic'
+import { isQuestComplete, nextAction, questTitle, worldProgress } from '../state/logic'
 import { useGame } from '../state/GameContext'
+import { BibleCompanion } from './BibleCompanion'
 
 interface WorldViewProps {
   world: World
@@ -11,8 +13,11 @@ interface WorldViewProps {
 }
 
 function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState; lowEnergy: boolean }) {
-  const { toggleStep, setAnswer } = useGame()
+  const { toggleStep, setAnswer, setCustomTitle } = useGame()
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
   const complete = isQuestComplete(quest, state)
+  const title = questTitle(quest, state)
   const nextStep = quest.steps.find((step) => !state.stepsDone[step.id])
   const visibleSteps = lowEnergy && !complete && nextStep ? [nextStep] : quest.steps
 
@@ -21,13 +26,47 @@ function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState
       <header className="quest-header">
         <div>
           <span className="quest-type">{QUEST_TYPE_LABELS[quest.type]}</span>
+          {quest.phase && <span className="quest-phase">{quest.phase}</span>}
           <h3>
             {complete && <span aria-label="abgeschlossen">✅ </span>}
-            {quest.title}
+            {title}
+            <button
+              type="button"
+              className="icon-button title-edit-button"
+              aria-label={`${title} umbenennen`}
+              onClick={() => {
+                setDraft(title)
+                setEditing(true)
+              }}
+            >
+              ✏️
+            </button>
           </h3>
         </div>
-        <span className="quest-xp">{quest.xp} XP</span>
+        <span className="quest-xp">{quest.xp > 0 ? `${quest.xp} XP` : 'ohne XP 🕊️'}</span>
       </header>
+      {editing && (
+        <div className="title-edit">
+          <input
+            type="text"
+            value={draft}
+            aria-label="Neuer Quest-Titel"
+            onChange={(event) => setDraft(event.target.value)}
+          />
+          <button
+            type="button"
+            onClick={() => {
+              if (draft.trim()) setCustomTitle(quest.id, draft.trim())
+              setEditing(false)
+            }}
+          >
+            Speichern 💾
+          </button>
+          <button type="button" onClick={() => setEditing(false)}>
+            Abbrechen
+          </button>
+        </div>
+      )}
       <p className="quest-description">{quest.description}</p>
       <p className="quest-purpose">
         <em>Wozu:</em> {quest.purpose}
@@ -92,6 +131,7 @@ export function WorldView({ world, worlds, state, onBack }: WorldViewProps) {
         <strong>Ziel dieser Welt:</strong> {world.goal}
       </p>
       <p className="world-intro">{world.intro}</p>
+      {world.id === 'faith-spiritual-life' && <BibleCompanion />}
 
       {world.planned ? (
         <section className="planned-note">
@@ -125,7 +165,8 @@ export function WorldView({ world, worlds, state, onBack }: WorldViewProps) {
           </div>
           {action && action.world.id === world.id && (
             <p className="next-action-banner">
-              🐾 <strong>Dein nächster Schritt:</strong> {action.stepTitle} <em>({action.quest.title})</em>
+              🐾 <strong>Dein nächster Schritt:</strong> {action.stepTitle}{' '}
+              <em>({questTitle(action.quest, state)})</em>
             </p>
           )}
           <div className="quest-list">

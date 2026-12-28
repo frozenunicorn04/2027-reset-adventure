@@ -69,14 +69,25 @@ describe('Welt- und Gesamtfortschritt', () => {
     const ids = world1.quests.filter((q) => q.type === 'main').flatMap((q) => q.steps.map((s) => s.id))
     const state = stateWithSteps(ids)
     expect(isWorldComplete(world1, state)).toBe(true)
-    expect(overallProgress(WORLDS, state).percent).toBe(100)
+    const overall = overallProgress(WORLDS, state)
+    expect(overall.done).toBe(7)
+    expect(overall.percent).toBe(Math.round((7 / overall.total) * 100))
   })
 
   it('ignoriert Welten in Planung beim Gesamtfortschritt', () => {
     const state = createInitialState()
     const progress = overallProgress(WORLDS, state)
-    expect(progress.total).toBe(7)
+    expect(progress.total).toBe(78)
     expect(progress.percent).toBe(0)
+  })
+
+  it('Glaubens-Missionen geben keine XP, zählen aber zum Fortschritt', () => {
+    const faith = WORLDS.find((w) => w.id === 'faith-spiritual-life')
+    expect(faith).toBeDefined()
+    const quest = faith!.quests[0]
+    const state = stateWithSteps(quest.steps.map((s) => s.id))
+    expect(totalXp(WORLDS, state)).toBe(0)
+    expect(worldProgress(faith!, state).done).toBe(1)
   })
 })
 
@@ -96,7 +107,9 @@ describe('Nächste Aufgabe', () => {
   })
 
   it('liefert null, wenn alles erledigt ist', () => {
-    const ids = world1.quests.flatMap((q) => q.steps.map((s) => s.id))
+    const ids = WORLDS.filter((w) => !w.planned)
+      .flatMap((w) => w.quests)
+      .flatMap((q) => q.steps.map((s) => s.id))
     const state = stateWithSteps(ids)
     expect(nextAction(WORLDS, state)).toBeNull()
   })

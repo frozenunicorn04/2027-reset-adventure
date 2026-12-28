@@ -12,14 +12,24 @@ export function Finale({ worlds, state, onBack, onOpenPlan }: FinaleProps) {
   const xp = totalXp(worlds, state)
   const progress = overallProgress(worlds, state)
   const completedWorlds = worlds.filter((world) => isWorldComplete(world, state))
-  const preview = progress.percent < 100
+  const isReal = progress.percent >= 100 && progress.total > 0
+  const confetti = ['🎉', '⭐', '🌸', '✨', '💛', '🐇', '🌟', '🎀']
 
   return (
-    <div className="finale">
+    <div className={`finale ${isReal ? 'finale-real' : ''}`}>
+      {isReal && (
+        <div className="confetti" aria-hidden>
+          {Array.from({ length: 24 }, (_, index) => (
+            <span key={index} style={{ left: `${(index * 41) % 100}%`, animationDelay: `${(index % 8) * 0.35}s` }}>
+              {confetti[index % confetti.length]}
+            </span>
+          ))}
+        </div>
+      )}
       <button type="button" className="back-button" onClick={onBack}>
         ← Zurück zur Spielkarte
       </button>
-      {preview && (
+      {!isReal && (
         <p className="planned-note">
           ✨ <strong>Vorschau:</strong> Diese Abschlusszeremonie erscheint in voller Form, wenn alle ausgewählten
           Hauptmissionen abgeschlossen sind. Aktueller Stand: {progress.percent} %. Geplant ist sie als echtes
@@ -29,7 +39,11 @@ export function Finale({ worlds, state, onBack, onOpenPlan }: FinaleProps) {
       <div className="finale-card">
         <p className="finale-kicker">The 2027 Reset Adventure</p>
         <h1 className="finale-title">READY FOR 2027!</h1>
-        <p className="finale-subtitle">Du hast den Weg gegangen. Schritt für Schritt. In deinem Tempo.</p>
+        <p className="finale-subtitle">
+          {isReal
+            ? 'Du hast es wirklich geschafft! 🎉 Alles ist vorbereitet – und du darfst jetzt ankommen, feiern und durchatmen. 💛'
+            : 'Du hast den Weg gegangen. Schritt für Schritt. In deinem Tempo.'}
+        </p>
         <div className="finale-badges" aria-label="Deine Welt-Abzeichen">
           {worlds.map((world) => {
             const complete = isWorldComplete(world, state)
@@ -68,8 +82,9 @@ export function Finale({ worlds, state, onBack, onOpenPlan }: FinaleProps) {
           📜 Meinen fertigen 2027-Plan öffnen
         </button>
         <p className="save-hint">
-          Der 2027-Plan entsteht in Welt 10 gemeinsam mit dir. Diese Vorschau zeigt schon, wie das Finale einmal
-          aussehen soll – Abzeichen, XP, Rückblick und Mallow inklusive.
+          {isReal
+            ? 'Dein fertiger 2027-Plan wartet oben – öffne ihn und schau, was du alles vorbereitet hast. 🌟💛'
+            : 'Der 2027-Plan entsteht in Welt 10 gemeinsam mit dir. Diese Vorschau zeigt schon, wie das Finale einmal aussehen soll – Abzeichen, XP, Rückblick und Mallow inklusive.'}
         </p>
       </div>
     </div>

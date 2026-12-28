@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { GameState, World } from '../types'
-import { levelForXp, overallProgress, parseState, totalXp, xpForNextLevel } from '../state/logic'
+import { levelForXp, overallProgress, parseState, todayKey, totalXp, xpForNextLevel } from '../state/logic'
+import { formatGermanDate, resetDayLabel } from '../data/schedule'
 import { useGame } from '../state/GameContext'
 
 interface HeaderProps {
@@ -8,9 +9,11 @@ interface HeaderProps {
   state: GameState
   onOpenDailyCare: () => void
   onOpenMap: () => void
+  onOpenSettings: () => void
+  onOpenSchedule: () => void
 }
 
-export function Header({ worlds, state, onOpenDailyCare, onOpenMap }: HeaderProps) {
+export function Header({ worlds, state, onOpenDailyCare, onOpenMap, onOpenSettings, onOpenSchedule }: HeaderProps) {
   const { setLowEnergy, importState, resetAll } = useGame()
   const fileRef = useRef<HTMLInputElement>(null)
   const xp = totalXp(worlds, state)
@@ -44,6 +47,9 @@ export function Header({ worlds, state, onOpenDailyCare, onOpenMap }: HeaderProp
         <span aria-hidden>🐇</span> The 2027 Reset Adventure
       </button>
       <div className="header-stats" aria-label="Dein Fortschritt">
+        <span className="header-date">
+          📅 {formatGermanDate(todayKey())} · {resetDayLabel(todayKey())}
+        </span>
         <span title="Gesamtfortschritt">🗺️ {progress.percent} %</span>
         <span title={`${xp} XP gesamt`}>
           ⭐ Level {level} · {xp} XP
@@ -53,6 +59,12 @@ export function Header({ worlds, state, onOpenDailyCare, onOpenMap }: HeaderProp
         </span>
       </div>
       <nav className="header-actions" aria-label="Aktionen">
+        <button type="button" onClick={onOpenSchedule}>
+          📅 Zeitplan
+        </button>
+        <button type="button" onClick={onOpenSettings}>
+          ⏰ Erinnerungen
+        </button>
         <button type="button" onClick={onOpenDailyCare}>
           🫖 Daily Care
         </button>
