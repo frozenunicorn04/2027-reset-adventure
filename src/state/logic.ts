@@ -1,8 +1,23 @@
-import { isRequiredQuest, type GameState, type Quest, type World } from '../types'
+import {
+  isRequiredQuest,
+  type GameState,
+  type PersonalDayItem,
+  type Quest,
+  type ResetActivityState,
+  type World,
+} from '../types'
 import { DEFAULT_REMINDER_ENABLED, DEFAULT_REMINDER_TIMES } from '../data/reminders'
 
 export const STORAGE_KEY = 'reset-adventure-2027:v1'
 export const XP_PER_LEVEL = 150
+
+export const DEFAULT_CARE_SETTINGS: GameState['careSettings'] = {
+  checkEnabled: true,
+  checkMode: 'step',
+  breakEnabled: true,
+  breakAfterMin: 45,
+  repeatEveryMin: 30,
+}
 
 export function createInitialState(): GameState {
   return {
@@ -21,6 +36,9 @@ export function createInitialState(): GameState {
     timerLog: {},
     scheduleMoves: {},
     customTitles: {},
+    personalItems: [],
+    careSettings: { ...DEFAULT_CARE_SETTINGS },
+    resetActivity: { current: null, days: {} },
   }
 }
 
@@ -99,6 +117,82 @@ export function todayKey(date: Date = new Date()): string {
   return date.toISOString().slice(0, 10)
 }
 
+function parsePersonalItems(value: unknown): PersonalDayItem[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((entry): PersonalDayItem[] => {
+    if (typeof entry !== 'object' || entry === null) return []
+    const item = entry as Partial<PersonalDayItem>
+    if (
+      typeof item.id !== 'string' ||
+      typeof item.date !== 'string' ||
+      typeof item.text !== 'string' ||
+      !item.text.trim()
+    ) {
+      return []
+    }
+    return [
+      {
+        id: item.id,
+        date: item.date,
+        text: item.text,
+        kind: item.kind === 'want' ? 'want' : 'todo',
+        done: item.done === true,
+        createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date().toISOString(),
+        ...(typeof item.remindAt === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(item.remindAt)
+          ? { remindAt: item.remindAt }
+          : {}),
+      },
+    ]
+  })
+}
+
+function boundedNumber(value: unknown, fallback: number, min: number, max: number): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(max, Math.max(min, Math.round(value)))
+    : fallback
+}
+
+function parseCareSettings(value: unknown): GameState['careSettings'] {
+  const candidate =
+    typeof value === 'object' && value !== null ? (value as Partial<GameState['careSettings']>) : {}
+  return {
+    checkEnabled: candidate.checkEnabled !== false,
+    checkMode: candidate.checkMode === 'world' ? 'world' : 'step',
+    breakEnabled: candidate.breakEnabled !== false,
+    breakAfterMin: boundedNumber(candidate.breakAfterMin, DEFAULT_CARE_SETTINGS.breakAfterMin, 5, 180),
+    repeatEveryMin: boundedNumber(candidate.repeatEveryMin, DEFAULT_CARE_SETTINGS.repeatEveryMin, 5, 120),
+  }
+}
+
+function parseResetActivity(value: unknown): ResetActivityState {
+  if (typeof value !== 'object' || value === null) return { current: null, days: {} }
+  const candidate = value as Partial<ResetActivityState>
+  const rawCurrent = candidate.current
+  let current: ResetActivityState['current'] = null
+  if (typeof rawCurrent === 'object' && rawCurrent !== null && typeof rawCurrent.worldId === 'string') {
+    const startedAt = typeof rawCurrent.startedAt === 'string' ? rawCurrent.startedAt : new Date().toISOString()
+    current = {
+      worldId: rawCurrent.worldId,
+      startedAt,
+      elapsedSeconds: boundedNumber(rawCurrent.elapsedSeconds, 0, 0, 60 * 60 * 24 * 365),
+      running: rawCurrent.running === true,
+      lastUpdatedAt: typeof rawCurrent.lastUpdatedAt === 'string' ? rawCurrent.lastUpdatedAt : startedAt,
+      ...(typeof rawCurrent.lastNudgeAt === 'string' ? { lastNudgeAt: rawCurrent.lastNudgeAt } : {}),
+    }
+  }
+  const days: ResetActivityState['days'] = {}
+  if (typeof candidate.days === 'object' && candidate.days !== null) {
+    for (const [key, entry] of Object.entries(candidate.days)) {
+      if (typeof entry !== 'object' || entry === null) continue
+      days[key] = {
+        activeSeconds: boundedNumber(entry.activeSeconds, 0, 0, 60 * 60 * 24 * 365),
+        sessions: boundedNumber(entry.sessions, 0, 0, 100000),
+      }
+    }
+  }
+  return { current, days }
+}
+
 export function parseState(raw: string): GameState {
   let parsed: unknown
   try {
@@ -172,6 +266,21 @@ export function parseState(raw: string): GameState {
       typeof candidate.customTitles === 'object' && candidate.customTitles !== null
         ? candidate.customTitles
         : {},
+    personalItems: parsePersonalItems(candidate.personalItems),
+    careSettings: parseCareSettings(candidate.careSettings),
+    resetActivity: parseResetActivity(candidate.resetActivity),
+  }
+}
+
+export function pauseRestoredActivity(state: GameState): GameState {
+  const current = state.resetActivity.current
+  if (!current?.running) return state
+  return {
+    ...state,
+    resetActivity: {
+      ...state.resetActivity,
+      current: { ...current, running: false, lastUpdatedAt: new Date().toISOString() },
+    },
   }
 }
 
@@ -179,7 +288,7 @@ export function loadState(): GameState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return createInitialState()
-    return parseState(raw)
+    return pauseRestoredActivity(parseState(raw))
   } catch {
     return createInitialState()
   }

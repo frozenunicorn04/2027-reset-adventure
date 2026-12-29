@@ -10,10 +10,21 @@ interface WorldViewProps {
   worlds: World[]
   state: GameState
   onBack: () => void
+  onRequestStepToggle: (stepId: string, checking: boolean) => void
 }
 
-function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState; lowEnergy: boolean }) {
-  const { toggleStep, setAnswer, setCustomTitle } = useGame()
+function QuestCard({
+  quest,
+  state,
+  lowEnergy,
+  onRequestStepToggle,
+}: {
+  quest: Quest
+  state: GameState
+  lowEnergy: boolean
+  onRequestStepToggle: (stepId: string, checking: boolean) => void
+}) {
+  const { setAnswer, setCustomTitle } = useGame()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
   const complete = isQuestComplete(quest, state)
@@ -78,7 +89,7 @@ function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState
               <input
                 type="checkbox"
                 checked={state.stepsDone[step.id] === true}
-                onChange={() => toggleStep(step.id)}
+                onChange={() => onRequestStepToggle(step.id, state.stepsDone[step.id] !== true)}
               />
               <span className={state.stepsDone[step.id] ? 'step-done' : undefined}>{step.title}</span>
             </label>
@@ -109,7 +120,7 @@ function QuestCard({ quest, state, lowEnergy }: { quest: Quest; state: GameState
   )
 }
 
-export function WorldView({ world, worlds, state, onBack }: WorldViewProps) {
+export function WorldView({ world, worlds, state, onBack, onRequestStepToggle }: WorldViewProps) {
   const progress = worldProgress(world, state)
   const action = nextAction(worlds, state)
   const lowEnergy = state.lowEnergy
@@ -171,7 +182,13 @@ export function WorldView({ world, worlds, state, onBack }: WorldViewProps) {
           )}
           <div className="quest-list">
             {world.quests.map((quest) => (
-              <QuestCard key={quest.id} quest={quest} state={state} lowEnergy={lowEnergy} />
+              <QuestCard
+                key={quest.id}
+                quest={quest}
+                state={state}
+                lowEnergy={lowEnergy}
+                onRequestStepToggle={onRequestStepToggle}
+              />
             ))}
           </div>
           <p className="save-hint">

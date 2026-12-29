@@ -45,6 +45,43 @@ export interface TimerLogEntry {
   sessions: number
 }
 
+export interface PersonalDayItem {
+  id: string
+  date: string
+  text: string
+  kind: 'todo' | 'want'
+  done: boolean
+  createdAt: string
+  remindAt?: string
+}
+
+export interface CareSettings {
+  checkEnabled: boolean
+  checkMode: 'world' | 'step'
+  breakEnabled: boolean
+  breakAfterMin: number
+  repeatEveryMin: number
+}
+
+export interface ResetSession {
+  worldId: string
+  startedAt: string
+  elapsedSeconds: number
+  running: boolean
+  lastUpdatedAt: string
+  lastNudgeAt?: string
+}
+
+export interface ResetActivityDay {
+  activeSeconds: number
+  sessions: number
+}
+
+export interface ResetActivityState {
+  current: ResetSession | null
+  days: Record<string, ResetActivityDay>
+}
+
 export interface GameState {
   version: 1
   stepsDone: Record<string, boolean>
@@ -61,6 +98,9 @@ export interface GameState {
   timerLog: Record<string, TimerLogEntry>
   scheduleMoves: Record<string, string>
   customTitles: Record<string, string>
+  personalItems: PersonalDayItem[]
+  careSettings: CareSettings
+  resetActivity: ResetActivityState
 }
 
 export const QUEST_TYPE_LABELS: Record<QuestType, string> = {

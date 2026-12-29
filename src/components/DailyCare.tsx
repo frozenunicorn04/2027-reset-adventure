@@ -1,6 +1,7 @@
 import { DAILY_CARE_GROUPS } from '../data/worlds'
 import { useGame } from '../state/GameContext'
 import { todayKey } from '../state/logic'
+import { PersonalDayPlan } from './PersonalDayPlan'
 
 interface DailyCareProps {
   onBack: () => void
@@ -43,6 +44,7 @@ export function DailyCare({ onBack }: DailyCareProps) {
           Erinnerung für dich selbst – heute, nicht für immer.
         </p>
       </div>
+      <PersonalDayPlan />
       <div className="daily-groups">
         {DAILY_CARE_GROUPS.map((group) => (
           <section key={group.id} className="daily-group">

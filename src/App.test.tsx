@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
 import { STORAGE_KEY, createInitialState, todayKey } from './state/logic'
 import { WORLDS } from './data/worlds'
@@ -18,6 +18,11 @@ beforeAll(() => {
 
 beforeEach(() => {
   localStorage.clear()
+  const state = createInitialState()
+  state.careSettings.checkEnabled = false
+  state.careSettings.breakEnabled = false
+  state.answers[`welcomed-${todayKey()}`] = 'true'
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
 })
 
 describe('App Smoke-Tests', () => {
@@ -109,6 +114,7 @@ describe('App Smoke-Tests', () => {
   })
 
   it('begrüßt mit der Tages-Intention und speichert sie', () => {
+    localStorage.clear()
     render(<App />)
     fireEvent.change(screen.getByLabelText(/Was möchtest du heute gern machen\? 🌷/), {
       target: { value: 'Es mir gemütlich machen' },
@@ -187,5 +193,84 @@ describe('App Smoke-Tests', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /Heute einplanen/ })[0])
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
     expect(Object.values(stored.scheduleMoves)).toContain(todayKey())
+  })
+
+  it('zeigt Care-Check-ins vor Welt und Häkchen, ohne Care als Quest zu zählen', () => {
+    const state = createInitialState()
+    state.answers[`welcomed-${todayKey()}`] = 'true'
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 1: Closing Chapters' }))
+    expect(screen.getByRole('dialog', { name: 'Care-Check-in' })).toBeTruthy()
+    expect(screen.queryByText('Memory Lane')).toBeNull()
+    fireEvent.click(screen.getByLabelText(/Duschen/))
+    let stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    const day = Object.values(stored.dailyCare)[0] as Record<string, boolean>
+    expect(day['mc-shower']).toBe(true)
+    expect(stored.stepsDone).toEqual({})
+    fireEvent.click(screen.getByRole('button', { name: /Schon nachgeschaut – weiter/ }))
+    expect(screen.getByText('Memory Lane')).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/Ordner „2026 – Memory Lane“ anlegen/))
+    expect(screen.getByRole('dialog', { name: 'Care-Check-in' })).toBeTruthy()
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.stepsDone['ml-1']).toBeUndefined()
+    fireEvent.click(screen.getByRole('button', { name: /Schon nachgeschaut – weiter/ }))
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.stepsDone['ml-1']).toBe(true)
+  })
+
+  it('speichert persönliche To-dos und Wünsche getrennt vom Quest-Fortschritt', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Daily Care/ }))
+    fireEvent.change(screen.getByLabelText('Neuer Punkt für meinen Tag'), {
+      target: { value: 'Sims spielen' },
+    })
+    fireEvent.change(screen.getByLabelText('Art'), { target: { value: 'want' } })
+    fireEvent.change(screen.getByLabelText('Erinnerung (optional)'), { target: { value: '14:00' } })
+    fireEvent.click(screen.getByRole('button', { name: /Hinzufügen/ }))
+    let stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.personalItems[0]).toMatchObject({ text: 'Sims spielen', kind: 'want', remindAt: '14:00' })
+    expect(stored.stepsDone).toEqual({})
+    fireEvent.click(screen.getByLabelText('Sims spielen'))
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.personalItems[0].done).toBe(true)
+    expect(stored.stepsDone).toEqual({})
+  })
+
+  it('zeigt die laufende Reset-Zeit und pausiert sie auf Knopfdruck', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 1: Closing Chapters' }))
+    expect(screen.getByLabelText('Aktuelle Reset-Zeit')).toBeTruthy()
+    let stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.resetActivity.current).toMatchObject({ worldId: 'closing-chapters', running: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Pause ⏸️' }))
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    expect(stored.resetActivity.current.running).toBe(false)
+  })
+
+  it('zeigt nach langer Reset-Zeit einen Pausen-Dialog mit eigenen Tagespunkten', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-28T12:00:00Z') })
+    const state = createInitialState()
+    state.careSettings.checkEnabled = false
+    state.careSettings.breakAfterMin = 5
+    state.answers[`welcomed-${todayKey()}`] = 'true'
+    state.personalItems = [
+      {
+        id: 'personal-sims',
+        date: todayKey(),
+        text: 'Sims spielen',
+        kind: 'want',
+        done: false,
+        createdAt: new Date().toISOString(),
+      },
+    ]
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Welt 1: Closing Chapters' }))
+    act(() => {
+      vi.advanceTimersByTime(5 * 60 * 1000)
+    })
+    expect(screen.getByRole('dialog', { name: 'Pause und dein Tag' })).toBeTruthy()
+    expect(screen.getByText(/Sims spielen/)).toBeTruthy()
   })
 })
