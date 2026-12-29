@@ -28,7 +28,7 @@ describe('PWA-Grundlagen', () => {
 
   it('hat einen Service Worker mit Offline-Cache', () => {
     const sw = read('public/sw.js')
-    expect(sw).toContain("const CACHE = 'reset-adventure-v1'")
+    expect(sw).toMatch(/const CACHE = 'reset-adventure-v\d+'/)
     expect(sw).toContain("addEventListener('fetch'")
     expect(sw).toContain("addEventListener('install'")
   })
