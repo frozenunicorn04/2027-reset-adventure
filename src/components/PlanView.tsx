@@ -38,12 +38,12 @@ export function PlanView({ onBack }: PlanViewProps) {
         <span className="world-icon" aria-hidden>📜</span>
         <div>
           <h2>Dein 2027-Plan</h2>
-          <p className="world-subtitle">Alles, was du in Welt 10 vorbereitet hast – an einem Ort. 🌟</p>
+          <p className="world-subtitle">Alles, was du in Dreams & 2027 Planning vorbereitet hast – an einem Ort. 🌟</p>
         </div>
       </header>
       {isEmpty && (
         <p className="planned-note">
-          Dein Plan füllt sich, sobald du in <strong>Welt 10</strong> deine Vision, Ziele und Pläne einträgst. ✍️💛
+          Dein Plan füllt sich, sobald du in <strong>Dreams & 2027 Planning</strong> deine Vision, Ziele und Pläne einträgst. ✍️💛
           Die Felder speichern automatisch auf diesem Gerät.
         </p>
       )}

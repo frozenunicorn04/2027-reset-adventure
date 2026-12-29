@@ -161,7 +161,7 @@ const WORLDS_RAW: World[] = [
     subtitle: 'Mein Glaubensleben bewusst gestalten',
     goal: 'Gott bewusst an erste Stelle setzen und Glauben alltagstauglich leben.',
     intro:
-      'Diese Welt richtet dein Glaubensleben für 2027 ein – ohne Punkte, ohne Streaks, ohne Rückstand. Die Reflexion über 2026 passiert in Welt 1; hier schaust du nach vorn. Gebet und Bibelzeit bleiben freie Herzenssachen und geben niemals XP.',
+      'Diese Welt richtet dein Glaubensleben für 2027 ein – ohne Punkte, ohne Streaks, ohne Rückstand. Die Reflexion über 2026 passiert in Closing Chapters; hier schaust du nach vorn. Gebet und Bibelzeit bleiben freie Herzenssachen und geben niemals XP.',
     icon: '📖',
     color: '#a9b8d4',
     quests: [
@@ -174,7 +174,7 @@ const WORLDS_RAW: World[] = [
         xp: 0,
         steps: [
           { id: 'gv-1', title: '2–3 Sätze schreiben: Wie soll dein Glaube 2027 aussehen?' },
-          { id: 'gv-2', title: 'Bibelvers aus Welt 1 übernehmen oder einen neuen wählen' },
+          { id: 'gv-2', title: 'Bibelvers aus Closing Chapters übernehmen oder einen neuen wählen' },
           { id: 'gv-3', title: 'Vision sichtbar notieren (Notion, Karteikarte oder Notizbuch)' },
         ],
         fields: [
@@ -303,7 +303,7 @@ const WORLDS_RAW: World[] = [
     subtitle: 'Mich selbst besser verstehen',
     goal: 'Herausfinden, was du brauchst, was dir guttut und wie du deinen Alltag gestalten möchtest.',
     intro:
-      'Hier geht es darum, dich selbst besser zu verstehen – ohne Diagnosen und ohne Selbstoptimierungs-Stress. Routinen und Erholung gehören zu Welt 7, Loslassen und Grenzen zu Welt 1; diese Welt sammelt Werte, Bedürfnisse, Stärken und Strategien für deinen Fokus.',
+      'Hier geht es darum, dich selbst besser zu verstehen – ohne Diagnosen und ohne Selbstoptimierungs-Stress. Routinen und Erholung gehören zu Health & Selfcare, Loslassen und Grenzen zu Closing Chapters; diese Welt sammelt Werte, Bedürfnisse, Stärken und Strategien für deinen Fokus.',
     icon: '🌱',
     color: '#a8c3a0',
     quests: [
@@ -424,7 +424,7 @@ const WORLDS_RAW: World[] = [
         id: 'erfolgssammlung',
         title: 'Erfolgssammlung',
         description: 'Freiwillig: Erfolge aus 2026 sammeln und drei davon bewusst würdigen.',
-        purpose: 'Ein freiwilliges Extra, ergänzend zur Reflexion in Welt 1.',
+        purpose: 'Ein freiwilliges Extra, ergänzend zur Reflexion in Closing Chapters.',
         type: 'bonus',
         xp: 15,
         steps: [
@@ -693,7 +693,7 @@ const WORLDS_RAW: World[] = [
           { id: 'ln-3', title: 'Doppelte Listen zusammenführen und ins Haupt-System übertragen' },
           { id: 'ln-4', title: 'Notizen-App durchgehen und alte Notizen sichten' },
           { id: 'ln-5', title: 'Alte und doppelte Kalender-Termine bereinigen' },
-          { id: 'ln-6', title: 'Notion-Seiten grob sichten (Detail-Redesign folgt in Welt 6)' },
+          { id: 'ln-6', title: 'Notion-Seiten grob sichten (Detail-Redesign folgt in Life Organization)' },
         ],
         fields: [
           { id: 'ln-listen', label: 'Stand meiner Listen' },
@@ -711,7 +711,7 @@ const WORLDS_RAW: World[] = [
         steps: [
           { id: 'fv-1', title: 'Alben-/Jahresordnung festlegen' },
           { id: 'fv-2', title: 'Screenshots und Duplikate sichten' },
-          { id: 'fv-3', title: 'Favoriten für Memory Lane markieren (verzahnt mit Welt 1)' },
+          { id: 'fv-3', title: 'Favoriten für Memory Lane markieren (verzahnt mit Closing Chapters)' },
           { id: 'fv-4', title: 'Gemeinsame Fotobibliothek auf iPhone, iPad und Mac prüfen' },
         ],
         fields: [{ id: 'fv-system', label: 'Mein Foto-System' }],
@@ -782,7 +782,7 @@ const WORLDS_RAW: World[] = [
           { id: 'ps-1', title: 'Alle Pinnwände durchgehen und thematisch ordnen/umbenennen' },
           { id: 'ps-2', title: 'Pins in passende Boards einsortieren' },
           { id: 'ps-3', title: 'Ungenutzte Boards archivieren' },
-          { id: 'ps-4', title: 'Room-Board (für Welt 4) und Craft-Transfer-Board anlegen' },
+          { id: 'ps-4', title: 'Room-Board (für Home Reset) und Craft-Transfer-Board anlegen' },
         ],
         fields: [{ id: 'ps-boards', label: 'Meine neue Board-Struktur' }],
       },
@@ -859,7 +859,7 @@ const WORLDS_RAW: World[] = [
           { id: 'sl-2', title: 'Pro Bereich das führende System festlegen: Termine, Aufgaben, Wissen/Projekte, Fotos, Lesen, Finanzen, Passwörter' },
           { id: 'sl-3', title: 'Doppelpflege-Regeln notieren (z. B. Termine nur im Kalender, Aufgaben nur im Haupt-System)' },
           { id: 'sl-4', title: 'Verknüpfungen statt Kopien festlegen (Links statt doppelt gepflegter Einträge)' },
-          { id: 'sl-5', title: 'Landkarte sichtbar ablegen – Welt 6 (Notion) baut darauf auf' },
+          { id: 'sl-5', title: 'Landkarte sichtbar ablegen – Life Organization (Notion) baut darauf auf' },
         ],
         fields: [
           { id: 'sl-systeme', label: 'Meine Systeme' },
@@ -877,7 +877,7 @@ const WORLDS_RAW: World[] = [
         phase: 'Phase 5 · Übertragung',
         steps: [
           { id: 'pc-1', title: 'Transfer-System festlegen (Pflichtfelder: Bild/Link, Technik, Projektidee, Materialien)' },
-          { id: 'pc-2', title: 'Craft Book in Notion als Ziel vorbereiten (Feinschliff folgt in Welten 6 und 9)' },
+          { id: 'pc-2', title: 'Craft Book in Notion als Ziel vorbereiten (Feinschliff folgt in Life Organization und Creativity & Cozy Life)' },
           { id: 'pc-3', title: 'Pins schubweise übertragen – z. B. 10 pro Session' },
           { id: 'pc-4', title: 'Übertragene Pins archivieren oder löschen' },
           { id: 'pc-5', title: 'Boards nach dem Transfer final ausmisten' },
@@ -961,13 +961,13 @@ const WORLDS_RAW: World[] = [
       {
         id: 'system-landkarte-konkret',
         title: 'System-Landkarte konkretisieren',
-        description: 'Die Landkarte aus Welt 5 übernehmen und für dein neues System verbindlich festlegen.',
+        description: 'Die vorhandene Landkarte aus Digital Reset übernehmen oder für dein neues System neu festlegen.',
         purpose: 'Ein verbindlicher Rahmen, welcher Bereich von welchem System geführt wird.',
         type: 'main',
         xp: 30,
         phase: 'Phase 1 · Verstehen',
         steps: [
-          { id: 'sl2-1', title: 'System-Landkarte aus Welt 5 bereitlegen' },
+          { id: 'sl2-1', title: 'System-Landkarte aus Digital Reset bereitlegen oder neu erstellen' },
           { id: 'sl2-2', title: 'Führende Systeme festlegen: Termine, Aufgaben, Projekte/Wissen, Gewohnheiten, Quest-Fortschritt, Reading Journal' },
           { id: 'sl2-3', title: 'Finale Landkarte notieren und sichtbar ablegen' },
         ],
@@ -1034,7 +1034,7 @@ const WORLDS_RAW: World[] = [
         xp: 40,
         phase: 'Phase 3 · Bauen',
         steps: [
-          { id: 'as-1', title: 'Haupt-Aufgaben-App aus Welt 5 konfigurieren' },
+          { id: 'as-1', title: 'Haupt-Aufgaben-App konfigurieren – mit vorhandenen Listen aus Digital Reset oder neu' },
           { id: 'as-2', title: 'Projekt-/Listenstruktur anlegen' },
           { id: 'as-3', title: 'Regel festlegen: 3 Wichtige pro Tag' },
           { id: 'as-4', title: 'Wochenreview einplanen' },
@@ -1100,7 +1100,7 @@ const WORLDS_RAW: World[] = [
       {
         id: 'abnahme-alles-vorbereitet',
         title: 'Alles vorbereitet – Abnahme & Alltagstest',
-        description: 'Die finale Checkliste: Erst wenn alles steht und getestet ist, ist Welt 6 abgeschlossen.',
+        description: 'Die finale Checkliste: Erst wenn alles steht und getestet ist, ist Life Organization abgeschlossen.',
         purpose: 'Ein eindeutiges, fühlbares Ende: Dein System ist startklar für 2027.',
         type: 'main',
         xp: 50,
@@ -1178,7 +1178,7 @@ const WORLDS_RAW: World[] = [
     subtitle: 'Gut für mich sorgen',
     goal: 'Gesundheit und Wohlbefinden bewusst in den Alltag integrieren – ohne Perfektionsdruck.',
     intro:
-      'Diese Welt enthält nur Einrichtungs- und Organisations-Missionen, damit dir Selbstfürsorge leichtfällt. Deine Daily Care bleibt unverändert frei: keine XP, keine Pflicht, keine Streaks. Die Gebets-Routine aus Welt 2 bleibt dort – hier geht es um Körper, Schlaf und Erholung. Keine medizinischen Ratschläge, kein Fitness-Druck.',
+      'Diese Welt enthält nur Einrichtungs- und Organisations-Missionen, damit dir Selbstfürsorge leichtfällt. Deine Daily Care bleibt unverändert frei: keine XP, keine Pflicht, keine Streaks. Die Gebets-Routine aus Faith & Spiritual Life bleibt dort – hier geht es um Körper, Schlaf und Erholung. Keine medizinischen Ratschläge, kein Fitness-Druck.',
     icon: '💗',
     color: '#d4a8b8',
     quests: [
@@ -1277,7 +1277,7 @@ const WORLDS_RAW: World[] = [
         type: 'main',
         xp: 35,
         steps: [
-          { id: 'sj-1', title: 'Journal-Format festlegen (Notion-Unterseite aus Welt 6 oder analog)' },
+          { id: 'sj-1', title: 'Journal-Format festlegen (Notion-Seite oder analoges Notizbuch)' },
           { id: 'sj-2', title: 'Erholungs-Aktivitäten sammeln (reizarm, kreativ, Natur, Gemeinschaft)' },
           { id: 'sj-3', title: 'Plan für Tage mit wenig Energie mit Mini-Versionen schreiben' },
           { id: 'sj-4', title: 'Erste Journal-Seite anlegen' },
@@ -1485,7 +1485,7 @@ const WORLDS_RAW: World[] = [
         xp: 25,
         steps: [
           { id: 'fu2-1', title: 'Verträge, Versicherungen und Kontounterlagen sammeln' },
-          { id: 'fu2-2', title: 'Ablage nach den Eintrags-Regeln aus Welt 6 einrichten (digital & analog)' },
+          { id: 'fu2-2', title: 'Ablage digital & analog einrichten – mit vorhandenen Eintrags-Regeln oder eigenen neuen Regeln' },
           { id: 'fu2-3', title: 'Notfall-Übersicht mit wichtigen Kontakten sicher verwahren' },
           { id: 'fu2-4', title: 'Ablage-Ort in der System-Landkarte ergänzen' },
         ],
@@ -1536,7 +1536,7 @@ const WORLDS_RAW: World[] = [
     subtitle: 'Kreativität und schöne Dinge',
     goal: 'Hobbys und kreative Interessen sammeln und bewusst ins Jahr 2027 integrieren.',
     intro:
-      'Diese Welt baut auf dem auf, was bereits vorbereitet ist: Material sortiert (Welt 4), Pins übertragen (Welt 5), Craft Book und Reading Journal als Notion-Seiten (Welt 6). Hier bekommt alles Inhalt – in deinem Tempo. Die Cozy-Optionenliste ist ein Menü gegen Entscheidungsmüdigkeit (AD(H)S/Autismus-freundlich), keine To-do-Liste. Nichts hier muss erledigt werden.',
+      'Du kannst vorhandene Ergebnisse aus Home Reset, Digital Reset und Life Organization übernehmen – musst du aber nicht. Auch ohne vorherige Sortierung kannst du hier dein Craft Book, dein Material-Inventar und deine Lese- und Medienwelt neu aufbauen. Alles geschieht in deinem Tempo. Die Cozy-Optionenliste ist ein Menü gegen Entscheidungsmüdigkeit (AD(H)S/Autismus-freundlich), keine To-do-Liste. Die Bonus-Extras sind freiwillig.',
     icon: '🎨',
     color: '#d4b8d4',
     quests: [
@@ -1550,8 +1550,8 @@ const WORLDS_RAW: World[] = [
         steps: [
           { id: 'cb-1', title: 'Craft-Book-Struktur in Notion festlegen (Bereiche pro Technik)' },
           { id: 'cb-2', title: 'Kategorien anlegen: Papier, Perlen, Air-Dry-Clay, Fimo, Resin' },
-          { id: 'cb-3', title: 'Übertragene Pins aus Welt 5 einordnen' },
-          { id: 'cb-4', title: 'Craft Book mit der Home-Verlinkung aus Welt 6 verbinden' },
+          { id: 'cb-3', title: 'Übertragene Pins aus Digital Reset einordnen, falls vorhanden' },
+          { id: 'cb-4', title: 'Craft Book mit einer vorhandenen Home-Verlinkung aus Life Organization verbinden' },
         ],
         fields: [
           { id: 'cb-struktur', label: 'Meine Craft-Book-Struktur' },
@@ -1561,12 +1561,12 @@ const WORLDS_RAW: World[] = [
       {
         id: 'material-inventar',
         title: 'Material-Inventar',
-        description: 'Inventarliste pro Technik auf Basis deiner Sortierung aus Welt 4 – mit Einkaufsliste und Orten.',
+        description: 'Inventarliste pro Technik – mit vorhandener Sortierung aus Home Reset oder ganz neu, plus Einkaufsliste und Orten.',
         purpose: 'Du weißt jederzeit, was du hast und was fehlt.',
         type: 'main',
         xp: 30,
         steps: [
-          { id: 'mi-1', title: 'Inventarliste pro Technik auf Basis der Sortierung aus Welt 4 erstellen' },
+          { id: 'mi-1', title: 'Inventarliste pro Technik erstellen – mit vorhandener Sortierung oder neu' },
           { id: 'mi-2', title: 'Fehlende Grundmaterialien als Einkaufsliste notieren' },
           { id: 'mi-3', title: 'Aufbewahrungsorte pro Technik festhalten' },
         ],
@@ -1620,7 +1620,7 @@ const WORLDS_RAW: World[] = [
         type: 'main',
         xp: 35,
         steps: [
-          { id: 'lm-1', title: 'Reading Journal aus Welt 6 verknüpfen und prüfen' },
+          { id: 'lm-1', title: 'Reading Journal verknüpfen und prüfen, falls du es schon angelegt hast' },
           { id: 'lm-2', title: 'Tracker final entscheiden: Storygraph, Goodreads oder nur Notion' },
           { id: 'lm-3', title: 'Hörbuch- und E-Book-Wünsche sammeln' },
           { id: 'lm-4', title: 'Film-/Serienliste anlegen' },
@@ -1707,7 +1707,7 @@ const WORLDS_RAW: World[] = [
     subtitle: 'Mein neues Jahr bewusst gestalten',
     goal: 'Ein realistischer, übersichtlicher und umsetzbarer Plan für 2027.',
     intro:
-      'Die letzte Welt führt alles zusammen, was du in Welten 1–9 vorbereitet hast. Am Ende steht ein realistischer, übersichtlicher Plan für 2027 – mit Vision, Vision Board, Zielen für deine sieben Lebensbereiche und einem sanften Januar. Nichts muss messbar oder perfekt sein; danach wartet das Finale „READY FOR 2027!".',
+      'Diese Welt gestaltet deinen Plan für 2027 – ganz ohne Voraussetzung aus anderen Welten. Du darfst sie schon jetzt bearbeiten, auch wenn du später noch einmal etwas ergänzen möchtest. Hier entstehen Vision, Vision Board, Ziele für deine sieben Lebensbereiche und ein sanfter Januar. Nichts muss messbar oder perfekt sein. Das große Finale „READY FOR 2027!“ folgt erst nach der gesamten Reise.',
     icon: '🌟',
     color: '#c9a45c',
     quests: [
@@ -1761,7 +1761,7 @@ const WORLDS_RAW: World[] = [
           { id: 'zl-5', title: 'Finances: Intention oder Ziel notieren' },
           { id: 'zl-6', title: 'Creativity: Intention oder Ziel notieren' },
           { id: 'zl-7', title: 'Relationships: Intention oder Ziel notieren' },
-          { id: 'zl-8', title: 'Mit den Ergebnissen aus Welten 1–9 abgleichen' },
+          { id: 'zl-8', title: 'Ziele kurz auf Zeit und Energie prüfen und bei Bedarf mit eigenen Notizen abgleichen' },
         ],
         fields: [
           { id: 'zl-faith', label: 'Faith' },
@@ -1846,14 +1846,14 @@ const WORLDS_RAW: World[] = [
         id: 'erste-schritte-jahreskalender',
         title: 'Erste Schritte & Jahreskalender',
         description: 'Pro Ziel einen ersten Schritt eintragen und alle Jahres-Termine digital und analog festhalten.',
-        purpose: 'Der Plan wird zur Handlung – mit deinen Eintrags-Regeln aus Welt 6.',
+        purpose: 'Der Plan wird zur Handlung – mit dem Kalender und Aufgaben-System, die du bereits nutzt oder neu festlegst.',
         type: 'main',
         xp: 35,
         steps: [
           { id: 'es2-1', title: 'Pro Ziel einen ersten Schritt in Kalender oder Aufgaben-System eintragen' },
           { id: 'es2-2', title: 'Alle wichtigen Jahres-Termine digital und analog eintragen' },
-          { id: 'es2-3', title: 'Abgleich mit den Eintrags-Regeln aus Welt 6' },
-          { id: 'es2-4', title: 'Finale vorbereiten: Alle ausgewählten Hauptmissionen sind abgeschlossen' },
+          { id: 'es2-3', title: 'Kalender und Aufgaben-System auf Doppelungen und realistische Termine prüfen' },
+          { id: 'es2-4', title: 'Plan speichern – das große Finale folgt nach allen Welten' },
         ],
         fields: [
           { id: 'es2-schritte', label: 'Meine ersten Schritte' },
