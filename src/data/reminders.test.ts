@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_REMINDER_TIMES, REMINDERS } from './reminders'
+import { DEFAULT_REMINDER_TIMES, isPersonalReminderDue, REMINDERS } from './reminders'
 import { DAILY_CARE_GROUPS } from './worlds'
+import type { PersonalDayItem } from '../types'
 
 describe('Care-Erinnerungen', () => {
   it('haben gültige Standard-Uhrzeiten und liebevolle Texte', () => {
@@ -24,6 +25,28 @@ describe('Care-Erinnerungen', () => {
     expect(REMINDERS.filter((reminder) => reminder.id.startsWith('dog')).length).toBeGreaterThanOrEqual(4)
     const hyperfocus = REMINDERS.find((reminder) => reminder.id === 'hyperfocus')
     expect(hyperfocus?.message).toContain('anderes')
-    expect(hyperfocus?.message).toContain('Schlafanzug')
+    expect(hyperfocus?.message).toContain('Dusche')
+    expect(hyperfocus?.message).not.toContain('Schlafanzug')
+  })
+})
+
+describe('Persönliche Tages-Erinnerungen', () => {
+  const item: PersonalDayItem = {
+    id: 'personal-sims',
+    date: '2026-12-28',
+    text: 'Sims spielen',
+    kind: 'want',
+    done: false,
+    createdAt: '2026-12-28T08:00:00.000Z',
+    remindAt: '14:00',
+  }
+
+  it('holt verpasste Zeiten nach, respektiert Erledigt und kommt nach Snooze wieder', () => {
+    expect(isPersonalReminderDue(item, '13:59')).toBe(false)
+    expect(isPersonalReminderDue(item, '14:00')).toBe(true)
+    expect(isPersonalReminderDue(item, '15:00')).toBe(true)
+    expect(isPersonalReminderDue(item, '15:00', '14:00')).toBe(false)
+    expect(isPersonalReminderDue(item, '15:00', '14:00', '15:00')).toBe(true)
+    expect(isPersonalReminderDue({ ...item, done: true }, '15:00')).toBe(false)
   })
 })

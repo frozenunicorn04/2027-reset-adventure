@@ -1351,6 +1351,146 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   gap: 0.2rem;
 }
 
+.personal-day {
+  background: var(--warm-white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.personal-day.compact {
+  margin: 0 1.1rem 0.8rem;
+  padding: 0.7rem 0.8rem;
+  box-shadow: none;
+}
+
+.personal-day h3,
+.personal-day h4 {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.personal-day-form {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.personal-day-form input,
+.personal-day-form select,
+.care-setting-select select {
+  font: inherit;
+  color: var(--brown);
+  background: #fffdf9;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+}
+
+.personal-day-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.55rem;
+}
+
+.personal-day-form-row label,
+.care-setting-select {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.personal-day-group {
+  margin-top: 0.8rem;
+}
+
+.personal-day-items {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.personal-day-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.personal-day-items li .step-label {
+  flex: 1;
+}
+
+.personal-day-items small {
+  color: var(--brown-soft);
+}
+
+.personal-item-done .step-label span {
+  text-decoration: line-through;
+  color: var(--brown-soft);
+}
+
+.care-setting-select {
+  margin: 0.6rem 0;
+}
+
+.reset-session-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.8rem;
+  background: #f3ecdd;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  font-size: 0.85rem;
+}
+
+.reset-session-actions {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.reset-session-actions button {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+}
+
+.care-check-backdrop {
+  z-index: 80;
+}
+
+.care-break-backdrop {
+  z-index: 70;
+}
+
+.care-check-modal,
+.care-break-modal {
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.care-checklist {
+  padding: 0 1.1rem;
+  max-height: 32vh;
+  overflow-y: auto;
+}
+
+.care-all-done {
+  margin: 0 1.1rem 0.8rem;
+  color: var(--brown-soft);
+  font-size: 0.9rem;
+}
+
+.care-check-buttons button {
+  flex: 1 1 150px;
+}
+
 /* Low energy mode */
 .low-energy .bunny-greeting,
 .low-energy .bunny-happy,
@@ -1420,6 +1560,23 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [role='button
   .map-finale-label {
     font-size: 0.8rem;
     max-width: none;
+  }
+
+  .reset-session-bar {
+    align-items: flex-start;
+  }
+
+  .reset-session-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .personal-day-form-row {
+    display: grid;
+  }
+
+  .care-check-buttons button {
+    flex-basis: 100%;
   }
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { REMINDERS, type ReminderDef } from '../data/reminders'
+import { isPersonalReminderDue, REMINDERS, type ReminderDef } from '../data/reminders'
 import { DAILY_CARE_GROUPS } from '../data/worlds'
 import { useGame } from '../state/GameContext'
 import { todayKey } from '../state/logic'
@@ -33,14 +33,18 @@ function plusTen(time: string): string {
 
 const ALL_CARE_ITEMS = DAILY_CARE_GROUPS.flatMap((group) => group.items)
 
+interface ActiveReminder extends ReminderDef {
+  personalItemId?: string
+}
+
 interface ReminderCenterProps {
   onOpenDailyCare: () => void
 }
 
 export function ReminderCenter({ onOpenDailyCare }: ReminderCenterProps) {
-  const { state, toggleDailyCare, setAnswer } = useGame()
+  const { state, toggleDailyCare, setAnswer, togglePersonalItem } = useGame()
   const today = todayKey()
-  const [current, setCurrent] = useState<ReminderDef | null>(null)
+  const [current, setCurrent] = useState<ActiveReminder | null>(null)
   const [welcomeOpen, setWelcomeOpen] = useState(() => !state.answers[`welcomed-${todayKey()}`])
   const [intention, setIntention] = useState('')
   const [priority, setPriority] = useState('')
@@ -71,11 +75,35 @@ export function ReminderCenter({ onOpenDailyCare }: ReminderCenterProps) {
           return
         }
       }
+      for (const item of state.personalItems) {
+        if (item.date !== today || item.done || !item.remindAt) continue
+        const key = `${today}:personal-${item.id}`
+        const snoozeDue = snoozed[key] === now
+        if (!isPersonalReminderDue(item, now, fired[key], snoozed[key])) continue
+        fired[key] = now
+        saveMap(FIRED_KEY, fired)
+        if (snoozeDue) {
+          delete snoozed[key]
+          saveMap(SNOOZE_KEY, snoozed)
+        }
+        setCurrent({
+          id: `personal-${item.id}`,
+          personalItemId: item.id,
+          emoji: item.kind === 'want' ? '🌷' : '⭐',
+          title: item.kind === 'want' ? 'Ein Wunsch von dir für heute' : 'Ein To-do von dir für heute',
+          message:
+            item.kind === 'want'
+              ? `Du hattest dir notiert: „${item.text}“. Wenn du magst, ist jetzt ein guter Moment dafür. Der Reset läuft nicht weg. 💛`
+              : `Du hattest dir notiert: „${item.text}“. Ein kleiner Erinnerungstupser – ohne Druck und ohne XP. 💛`,
+          defaultTime: item.remindAt,
+        })
+        return
+      }
     }
     check()
     const interval = setInterval(check, 20000)
     return () => clearInterval(interval)
-  }, [current, welcomeOpen, state.reminderEnabled, state.reminderTimes, today])
+  }, [current, welcomeOpen, state.reminderEnabled, state.reminderTimes, state.personalItems, today])
 
   const snooze = () => {
     if (!current) return
@@ -181,6 +209,28 @@ export function ReminderCenter({ onOpenDailyCare }: ReminderCenterProps) {
               </ul>
             )}
             <div className="reminder-buttons">
+              {current.personalItemId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    togglePersonalItem(current.personalItemId!)
+                    setCurrent(null)
+                  }}
+                >
+                  Erledigt ✓
+                </button>
+              )}
+              {current.checklist?.includes('dc-drink') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!day['dc-drink']) toggleDailyCare('dc-drink')
+                    setCurrent(null)
+                  }}
+                >
+                  Getrunken 💧
+                </button>
+              )}
               <button type="button" onClick={() => setCurrent(null)}>Verstanden 💛</button>
               <button type="button" onClick={snooze}>10 Min später ⏰</button>
               <button
@@ -194,7 +244,8 @@ export function ReminderCenter({ onOpenDailyCare }: ReminderCenterProps) {
               </button>
             </div>
             <p className="save-hint reminder-hint">
-              Diese Erinnerung erscheint nur, solange die App geöffnet ist – und sie mahnt nie zweimal. 💛
+              Erinnerungen erscheinen nur, solange die App geöffnet ist. Du kannst sie verschieben oder in den
+              Einstellungen ausschalten – ohne Verlust deines Fortschritts. 💛
             </p>
           </div>
         </div>

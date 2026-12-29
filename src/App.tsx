@@ -13,6 +13,8 @@ import { FocusTimer } from './components/FocusTimer'
 import { SettingsModal } from './components/SettingsModal'
 import { ScheduleView } from './components/ScheduleView'
 import { PlanView } from './components/PlanView'
+import { CareCheckModal } from './components/CareCheckModal'
+import { ResetActivityMonitor } from './components/ResetActivityMonitor'
 
 type View =
   | { name: 'map' }
@@ -22,6 +24,8 @@ type View =
   | { name: 'plan' }
   | { name: 'schedule' }
 
+type PendingResetAction = { type: 'world'; worldId: string } | { type: 'step'; stepId: string }
+
 function greeting(): string {
   const hour = new Date().getHours()
   if (hour < 11) return 'Guten Morgen! Heute wartet ein kleiner Schritt auf uns. Wir müssen nicht alles auf einmal schaffen.'
@@ -30,9 +34,11 @@ function greeting(): string {
 }
 
 function Adventure() {
-  const { state } = useGame()
+  const { state, toggleStep } = useGame()
   const [view, setView] = useState<View>({ name: 'map' })
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [pendingCareAction, setPendingCareAction] = useState<PendingResetAction | null>(null)
+  const [careSnoozedUntil, setCareSnoozedUntil] = useState(0)
   const [mood, setMood] = useState<SidekickMood>('greeting')
   const [toast, setToast] = useState<string | null>(null)
   const [banner, setBanner] = useState(greeting)
@@ -83,6 +89,36 @@ function Adventure() {
   const world = view.name === 'world' ? WORLDS.find((w) => w.id === view.worldId) : undefined
   const displayMood: SidekickMood = state.lowEnergy && mood !== 'celebrating' ? 'calm' : mood
 
+  const performResetAction = (action: PendingResetAction) => {
+    if (action.type === 'world') setView({ name: 'world', worldId: action.worldId })
+    else toggleStep(action.stepId)
+  }
+
+  const requestWorldOpen = (worldId: string) => {
+    const action: PendingResetAction = { type: 'world', worldId }
+    if (state.careSettings.checkEnabled && Date.now() >= careSnoozedUntil) setPendingCareAction(action)
+    else performResetAction(action)
+  }
+
+  const requestStepToggle = (stepId: string, checking: boolean) => {
+    const action: PendingResetAction = { type: 'step', stepId }
+    if (
+      checking &&
+      state.careSettings.checkEnabled &&
+      state.careSettings.checkMode === 'step' &&
+      Date.now() >= careSnoozedUntil
+    ) {
+      setPendingCareAction(action)
+    } else {
+      performResetAction(action)
+    }
+  }
+
+  const continueAfterCare = () => {
+    if (pendingCareAction) performResetAction(pendingCareAction)
+    setPendingCareAction(null)
+  }
+
   return (
     <div className={`app font-${state.font} ${state.lowEnergy ? 'low-energy' : ''}`}>
       <Header
@@ -101,6 +137,11 @@ function Adventure() {
           </button>
         </p>
       )}
+      <ResetActivityMonitor
+        activeWorldId={view.name === 'world' ? view.worldId : null}
+        onOpenDailyCare={() => setView({ name: 'daily' })}
+        suspended={pendingCareAction !== null || settingsOpen}
+      />
       <main>
         {view.name === 'map' && (
           <>
@@ -108,7 +149,7 @@ function Adventure() {
               <button
                 type="button"
                 className="next-action-banner as-button"
-                onClick={() => setView({ name: 'world', worldId: action.world.id })}
+                onClick={() => requestWorldOpen(action.world.id)}
               >
                 🐾 <strong>Weiter geht's:</strong> {action.stepTitle}{' '}
                 <em>
@@ -119,19 +160,25 @@ function Adventure() {
             <WorldMap
               worlds={WORLDS}
               state={state}
-              onSelectWorld={(worldId) => setView({ name: 'world', worldId })}
+              onSelectWorld={requestWorldOpen}
               onOpenFinale={() => setView({ name: 'finale' })}
             />
           </>
         )}
         {view.name === 'world' && world && (
-          <WorldView world={world} worlds={WORLDS} state={state} onBack={() => setView({ name: 'map' })} />
+          <WorldView
+            world={world}
+            worlds={WORLDS}
+            state={state}
+            onBack={() => setView({ name: 'map' })}
+            onRequestStepToggle={requestStepToggle}
+          />
         )}
         {view.name === 'daily' && <DailyCare onBack={() => setView({ name: 'map' })} />}
         {view.name === 'schedule' && (
           <ScheduleView
             onBack={() => setView({ name: 'map' })}
-            onOpenWorld={(worldId) => setView({ name: 'world', worldId })}
+            onOpenWorld={requestWorldOpen}
           />
         )}
         {view.name === 'finale' && (
@@ -146,6 +193,20 @@ function Adventure() {
       </main>
       <Sidekick mood={displayMood} worlds={WORLDS} state={state} />
       <ReminderCenter onOpenDailyCare={() => setView({ name: 'daily' })} />
+      {pendingCareAction && (
+        <CareCheckModal
+          onContinue={continueAfterCare}
+          onCancel={() => setPendingCareAction(null)}
+          onSnooze={() => {
+            setCareSnoozedUntil(Date.now() + 30 * 60 * 1000)
+            continueAfterCare()
+          }}
+          onOpenDailyCare={() => {
+            setPendingCareAction(null)
+            setView({ name: 'daily' })
+          }}
+        />
+      )}
       <FocusTimer />
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
       {toast && (

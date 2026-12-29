@@ -1940,6 +1940,7 @@ export const DAILY_CARE_GROUPS: DailyCareGroup[] = [
     items: [
       { id: 'mc-rise', label: 'Aufstehen & anziehen 👕' },
       { id: 'mc-teeth', label: 'Zähne putzen 🪥' },
+      { id: 'mc-shower', label: 'Duschen 🚿' },
       { id: 'mc-care', label: 'Gesicht & Körperpflege 🧼' },
       { id: 'mc-hair', label: 'Haare machen 💇‍♀️' },
       { id: 'mc-bed', label: 'Bett machen 🛏️' },
@@ -1952,7 +1953,8 @@ export const DAILY_CARE_GROUPS: DailyCareGroup[] = [
     title: 'Daily Care',
     icon: '☀️',
     items: [
-      { id: 'dc-food', label: 'Regelmäßig essen & trinken 🍽️💧' },
+      { id: 'dc-food', label: 'Regelmäßig essen 🍽️' },
+      { id: 'dc-drink', label: 'Etwas trinken 💧' },
       { id: 'dc-meds', label: 'Medikamente gemäß bestehendem Plan 💊' },
       { id: 'dc-break', label: 'Pausen machen ⏸️' },
       { id: 'dc-air', label: 'Bewegung & frische Luft 🌬️' },

@@ -137,4 +137,35 @@ describe('Backup Import', () => {
     expect(() => parseState(JSON.stringify({ version: 99 }))).toThrow()
     expect(() => parseState(JSON.stringify({ version: 1 }))).toThrow()
   })
+
+  it('ergänzt Care-, Tageslisten- und Zeitfelder bei älteren Backups', () => {
+    const legacy = JSON.parse(JSON.stringify(createInitialState())) as Record<string, unknown>
+    delete legacy.personalItems
+    delete legacy.careSettings
+    delete legacy.resetActivity
+    const parsed = parseState(JSON.stringify(legacy))
+    expect(parsed.personalItems).toEqual([])
+    expect(parsed.careSettings.checkEnabled).toBe(true)
+    expect(parsed.careSettings.checkMode).toBe('step')
+    expect(parsed.resetActivity).toEqual({ current: null, days: {} })
+  })
+
+  it('übernimmt persönliche Tagespunkte aus einem Export', () => {
+    const state = createInitialState()
+    state.personalItems = [
+      {
+        id: 'personal-1',
+        date: '2026-12-28',
+        text: 'Sims spielen',
+        kind: 'want',
+        done: false,
+        createdAt: '2026-12-28T08:00:00.000Z',
+        remindAt: '14:00',
+      },
+    ]
+    const parsed = parseState(JSON.stringify(state))
+    expect(parsed.personalItems[0]).toMatchObject({ text: 'Sims spielen', kind: 'want', remindAt: '14:00' })
+    expect(totalXp(WORLDS, parsed)).toBe(0)
+    expect(overallProgress(WORLDS, parsed).percent).toBe(0)
+  })
 })
