@@ -15,7 +15,19 @@
     <title>The 2027 Reset Adventure</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="padding: 2rem; font-family: system-ui; color: #6b4f3f">🌷 Lade dein Abenteuer …</p></div>
+    <noscript><p style="padding: 2rem; font-family: system-ui; color: #6b4f3f">Bitte aktiviere JavaScript, um das Abenteuer zu starten. 🐇</p></noscript>
+    <script>
+      window.addEventListener('error', function (event) {
+        var root = document.getElementById('root');
+        if (root && !window.__resetMounted) {
+          var message = String((event && event.message) || 'Unbekannter Fehler').replace(/[<>&]/g, '');
+          root.innerHTML = '<div style="padding:2rem;font-family:system-ui;color:#6b4f3f">😢 Die App konnte nicht starten.<br><br><small>' +
+            message +
+            '</small><br><br>Bitte lade die Seite neu oder öffne sie in Safari.</div>';
+        }
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
