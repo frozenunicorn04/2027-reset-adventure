@@ -1,4 +1,4 @@
-const CACHE = 'reset-adventure-v2'
+const CACHE = 'reset-adventure-v3'
 const CORE = [
   './',
   'index.html',
