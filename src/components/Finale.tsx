@@ -84,7 +84,7 @@ export function Finale({ worlds, state, onBack, onOpenPlan }: FinaleProps) {
         <p className="save-hint">
           {isReal
             ? 'Dein fertiger 2027-Plan wartet oben – öffne ihn und schau, was du alles vorbereitet hast. 🌟💛'
-            : 'Der 2027-Plan entsteht in Welt 10 gemeinsam mit dir. Diese Vorschau zeigt schon, wie das Finale einmal aussehen soll – Abzeichen, XP, Rückblick und Mallow inklusive.'}
+            : 'Der 2027-Plan entsteht in Dreams & 2027 Planning gemeinsam mit dir. Diese Vorschau zeigt schon, wie das Finale einmal aussehen soll – Abzeichen, XP, Rückblick und Mallow inklusive.'}
         </p>
       </div>
     </div>
